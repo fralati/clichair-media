@@ -239,4 +239,30 @@ def balayage(p):
             p.L([(sx, sy - r), (sx, sy + r)], w=5)
 
 
-ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage]}
+def barba(p):
+    # uomo, barba in inverno: pettine da barba con goccia d'olio e fiocchi di neve
+    # goccia grande
+    cx, cy, r = 1180, 400, 95
+    p.C(cx, cy, r, fill=WHITE, outline=p.a, w=8)
+    p.poly([(cx, 215), (cx - 82, cy - 48), (cx + 82, cy - 48)], fill=WHITE)
+    p.L([(cx, 215), (cx - 84, cy - 46)], w=8)
+    p.L([(cx, 215), (cx + 84, cy - 46)], w=8)
+    p.A([cx - 60, cy - 40, cx + 20, cy + 70], 150, 230, w=9)
+    # gocce piccole che cadono sul pettine
+    for (x, y, rr) in [(1180, 535, 14), (1120, 520, 9), (1240, 520, 9)]:
+        p.C(x, y, rr, fill=p.a)
+    # pettine da barba: dorso arrotondato e denti, metà fitti e metà larghi
+    p.R([975, 580, 1385, 650], rad=30, fill=p.t, outline=p.a, w=8)
+    x = 1000
+    while x <= 1362:
+        step = 22 if x < 1180 else 34
+        p.L([(x, 650), (x, 740)], w=8)
+        x += step
+    # fiocchi di neve
+    for (fx, fy, rr) in [(990, 300, 40), (1385, 330, 32), (1400, 760, 24)]:
+        for k in range(3):
+            t = math.radians(k * 60)
+            p.L([(fx - rr * math.cos(t), fy - rr * math.sin(t)), (fx + rr * math.cos(t), fy + rr * math.sin(t))], w=5)
+
+
+ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba]}
