@@ -175,9 +175,46 @@ def catalog(p):  # elenco collezioni: sei riquadri per area + pulsanti a pillola
     p.C(1296, 245, 9, fill=WHITE)
     p.L([(1316, 245), (1350, 245)], w=7, c=WHITE)
 
+def winter_care(p):  # inverno: fiocco di neve al centro e tre medaglioni (ciocca, goccia sulla cute, pettine da barba) (24.11.2026)
+    cx, cy = 1050, 490
+    for k in range(6):
+        t = math.radians(k * 60 + 30)
+        ex, ey = cx + 120 * math.cos(t), cy + 120 * math.sin(t)
+        p.L([(cx, cy), (ex, ey)], w=8)
+        bx, by = cx + 78 * math.cos(t), cy + 78 * math.sin(t)
+        for s in (-1, 1):
+            a2 = t + s * math.radians(40)
+            p.L([(bx, by), (bx + 36 * math.cos(a2), by + 36 * math.sin(a2))], w=6)
+    p.C(cx, cy, 20, fill=p.a)
+    badges = [(810, 320), (1290, 320), (1050, 700)]
+    for (x, y) in badges:
+        p.L([(x, y), (cx + (x - cx) * 0.42, cy + (y - cy) * 0.42)], w=4, c=p.t)
+    for (x, y) in badges:
+        p.C(x, y, 82, fill=WHITE, outline=p.a, w=8)
+    # 1. ciocca ondulata (capelli)
+    x, y = badges[0]
+    for off in (-22, 0, 22):
+        pts = [(x + off + 14 * math.sin(i / 20 * 2.4 * math.pi), y - 48 + i * 4.8) for i in range(21)]
+        p.L(pts, w=6)
+    # 2. goccia su linea della cute (cute)
+    x, y = badges[1]
+    p.L([(x - 50, y + 38), (x + 50, y + 38)], w=6)
+    for dx in (-28, 0, 28):
+        p.L([(x + dx, y + 38), (x + dx, y + 56)], w=4)
+    r = 22
+    pts = [(x + r * math.cos(math.radians(a)), y + 4 + r * math.sin(math.radians(a))) for a in range(-35, 216, 5)]
+    pts.append((x, y + 4 - r * 2.2))
+    p.poly(pts, p.a)
+    # 3. pettine da barba (barba)
+    x, y = badges[2]
+    p.R([x - 50, y - 30, x + 50, y - 6], rad=10, fill=p.t, outline=p.a, w=6)
+    for dx in range(-40, 44, 13):
+        p.L([(x + dx, y - 6), (x + dx, y + 34)], w=5)
+
+
 ICONS = {
     "quick": quick, "calc": calc, "klarna": klarna, "planb": planb, "collective": collective,
     "niche": niche, "pureverve": pureverve, "creators": creators, "login": login, "kits": kits,
     "retail": retail, "chat_cart": chat_cart, "colour_fade": colour_fade,
-    "catalog": catalog,
+    "catalog": catalog, "winter_care": winter_care,
 }
