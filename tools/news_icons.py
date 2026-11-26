@@ -212,9 +212,36 @@ def winter_care(p):  # inverno: fiocco di neve al centro e tre medaglioni (ciocc
         p.L([(x + dx, y - 6), (x + dx, y + 34)], w=5)
 
 
+def subscription(p):  # abbonamento: flacone generico dentro un anello di frecce circolari + calendario con spunta (26.11.2026)
+    cx, cy, r = 1000, 510, 220
+    # anello in due archi con punte di freccia (ciclo di consegne)
+    for a0, a1 in ((200, 330), (20, 150)):
+        pts = [(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 3)]
+        p.L(pts, w=12)
+        t = math.radians(a1); ex, ey = cx + r * math.cos(t), cy + r * math.sin(t)
+        tx, ty = -math.sin(t), math.cos(t)  # direzione tangente (senso orario)
+        nx, ny = math.cos(t), math.sin(t)
+        bx, by = ex - tx * 10, ey - ty * 10
+        p.poly([(ex + tx * 62, ey + ty * 62), (bx + nx * 30, by + ny * 30), (bx - nx * 30, by - ny * 30)], p.a)
+    # flacone generico al centro
+    p.R([940, 310, 1060, 350], rad=10, fill=p.a)
+    p.R([960, 350, 1040, 382], rad=6, fill=p.t, outline=p.a, w=6)
+    p.R([920, 380, 1080, 700], rad=34, fill=WHITE, outline=p.a, w=8)
+    p.R([950, 480, 1050, 600], rad=12, fill=p.t)
+    p.L([(970, 520), (1030, 520)], w=6, c=WHITE); p.L([(970, 560), (1015, 560)], w=6, c=WHITE)
+    # calendario con spunta in alto a destra
+    x0, y0 = 1270, 250
+    p.R([x0, y0, x0 + 170, y0 + 160], rad=18, fill=WHITE, outline=p.a, w=8)
+    p.R([x0, y0, x0 + 170, y0 + 44], rad=18, fill=p.a)
+    p.R([x0, y0 + 26, x0 + 170, y0 + 44], fill=p.a)
+    for dx in (40, 130):
+        p.L([(x0 + dx, y0 - 22), (x0 + dx, y0 + 16)], w=10)
+    p.L([(x0 + 45, y0 + 102), (x0 + 75, y0 + 130), (x0 + 128, y0 + 72)], w=12)
+
+
 ICONS = {
     "quick": quick, "calc": calc, "klarna": klarna, "planb": planb, "collective": collective,
     "niche": niche, "pureverve": pureverve, "creators": creators, "login": login, "kits": kits,
     "retail": retail, "chat_cart": chat_cart, "colour_fade": colour_fade,
-    "catalog": catalog, "winter_care": winter_care,
+    "catalog": catalog, "winter_care": winter_care, "subscription": subscription,
 }
