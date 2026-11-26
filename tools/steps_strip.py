@@ -4,6 +4,7 @@
 # Uso:
 #   python3 tools/steps_strip.py --category cute --steps bagnare,massaggio,posa,asciugamano \
 #       --out stories/AAMMGGhhmm_clichair-stories-<nome>-routine.webp
+# Per il News (dal 26.11.2026): --colors "#1f1f1f,#e8e5df" con i colori del tema della copertina.
 # Passi pronti: vedi STEPS in tools/step_icons.py. Per un passo nuovo: --steps-file file.py con
 # funzioni draw_<nome>(p) e un dizionario STEPS = {"nome": draw_nome}.
 # Ogni riquadro e' 700x560; il disegno sta tra x 60-640 e y 90-500 del riquadro.
@@ -47,7 +48,8 @@ class P:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--category", required=True, choices=sorted(CATEGORIES))
+    ap.add_argument("--category", choices=sorted(CATEGORIES))
+    ap.add_argument("--colors", help="scuro,chiaro esadecimali (es. temi News: #1f1f1f,#e8e5df)")
     ap.add_argument("--steps", required=True, help="nomi separati da virgola, 2-6")
     ap.add_argument("--steps-file")
     ap.add_argument("--out", required=True)
@@ -61,7 +63,12 @@ def main():
     for n in names:
         if n not in lib:
             sys.exit("Passo sconosciuto: %s. Disponibili: %s" % (n, ", ".join(sorted(lib))))
-    dark, light = CATEGORIES[a.category]
+    if a.colors:
+        dark, light = [c.strip() for c in a.colors.split(",")]
+    elif a.category:
+        dark, light = CATEGORIES[a.category]
+    else:
+        sys.exit("Serve --category oppure --colors")
     cols = 2 if len(names) in (2, 4) else 3 if len(names) in (3, 5, 6) else 2
     rows = math.ceil(len(names) / cols)
     W = M * 2 + cols * PW + (cols - 1) * GAP

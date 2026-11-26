@@ -200,4 +200,50 @@ def tono(p):
     p.C(cx + 8, cy - 8, 7, fill=WHITE)
 
 
-STEPS = {f.__name__: f for f in [bagnare, massaggio, posa, risciacquo, asciugamano, sezioni, pettine, lunghezze, calendario, ciotola, spray, balayage, tono]}
+def abbonamento(p):  # scelta della frequenza: flacone generico e tre cerchi (4, 6, 8 settimane), il centrale scelto (26.11.2026)
+    p.R([140, 170, 260, 200], rad=8, fill=p.a)
+    p.R([125, 200, 275, 470], rad=30, fill=WHITE, outline=p.a, w=8)
+    p.R([155, 290, 245, 380], rad=10, fill=p.t)
+    for i, y in enumerate((200, 315, 430)):
+        sel = i == 1
+        p.C(450, y, 46, fill=p.a if sel else WHITE, outline=p.a, w=8)
+        if sel:
+            p.L([(428, y), (445, y + 18), (476, y - 16)], w=8, c=WHITE)
+        p.L([(330, y), (390, y)], w=6, c=p.a if sel else "#b9b4ab")
+
+
+def carrello(p):  # carrello con spunta: ordine completato (26.11.2026)
+    p.L([(140, 170), (200, 170), (250, 380), (480, 380), (520, 230), (215, 230)], w=10)
+    p.C(275, 440, 26, fill=p.a)
+    p.C(450, 440, 26, fill=p.a)
+    p.C(520, 160, 58, fill=WHITE, outline=p.a, w=8)
+    p.L([(492, 160), (512, 182), (550, 140)], w=9)
+
+
+def consegna(p):  # pacco che arriva da solo, con frecce circolari del ciclo (26.11.2026)
+    p.R([230, 250, 470, 450], rad=10, fill=WHITE, outline=p.a, w=8)
+    p.L([(230, 310), (470, 310)], w=6)
+    p.R([325, 250, 375, 330], fill=p.t, outline=p.a, w=6)
+    cx, cy, r = 350, 340, 200
+    for a0, a1 in ((200, 300), (20, 120)):
+        pts = [(cx + r * math.cos(math.radians(a)), cy + r * 0.8 * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 4)]
+        p.L(pts, w=7)
+        t = math.radians(a1)
+        ex, ey = cx + r * math.cos(t), cy + r * 0.8 * math.sin(t)
+        tx, ty = -math.sin(t), 0.8 * math.cos(t)
+        n = math.hypot(tx, ty); tx, ty = tx / n, ty / n
+        p.poly([(ex + tx * 40, ey + ty * 40), (ex - ty * 22, ey + tx * 22), (ex + ty * 22, ey - tx * 22)], fill=p.a)
+
+
+def gestione(p):  # gestione dal conto: schermo con righe dell'abbonamento, pausa e salto (26.11.2026)
+    p.R([200, 120, 500, 480], rad=36, fill=WHITE, outline=p.a, w=8)
+    p.R([240, 175, 460, 235], rad=12, fill=p.t)
+    p.L([(260, 205), (400, 205)], w=8)
+    p.L([(240, 270), (460, 270)], w=5, c="#b9b4ab")
+    p.L([(240, 300), (420, 300)], w=5, c="#b9b4ab")
+    p.C(290, 395, 44, fill=p.t, outline=p.a, w=7)
+    p.R([272, 373, 283, 417], fill=p.a); p.R([297, 373, 308, 417], fill=p.a)
+    p.C(410, 395, 44, fill=p.t, outline=p.a, w=7)
+    p.poly([(393, 373), (420, 395), (393, 417)], fill=p.a); p.R([422, 373, 432, 417], fill=p.a)
+
+STEPS = {f.__name__: f for f in [bagnare, massaggio, posa, risciacquo, asciugamano, sezioni, pettine, lunghezze, calendario, ciotola, spray, balayage, tono, abbonamento, carrello, consegna, gestione]}
