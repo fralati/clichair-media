@@ -246,4 +246,32 @@ def gestione(p):  # gestione dal conto: schermo con righe dell'abbonamento, paus
     p.C(410, 395, 44, fill=p.t, outline=p.a, w=7)
     p.poly([(393, 373), (420, 395), (393, 417)], fill=p.a); p.R([422, 373, 432, 417], fill=p.a)
 
-STEPS = {f.__name__: f for f in [bagnare, massaggio, posa, risciacquo, asciugamano, sezioni, pettine, lunghezze, calendario, ciotola, spray, balayage, tono, abbonamento, carrello, consegna, gestione]}
+
+def schiuma(p):  # emulsionare uno scrub con poca acqua (27.11.2026)
+    # emulsionare con poca acqua: testa con bolle di schiuma e una goccia d'acqua
+    _testa(p)
+    for (x, y, r) in [(260, 190, 26), (320, 160, 34), (395, 165, 28), (455, 200, 22), (300, 230, 18), (410, 230, 20), (355, 205, 16)]:
+        p.C(x, y, r, fill=WHITE, outline=p.a, w=5)
+    x, y = 540, 140
+    p.poly([(x, y - 26), (x - 16, y + 4), (x + 16, y + 4)], fill=p.a)
+    p.C(x, y + 9, 16, fill=p.a)
+
+def spazzola(p):  # shampoo con la spazzola da massaggio della cute (27.11.2026)
+    # shampoo con la spazzola da massaggio: testa, spazzola rotonda con setole, freccia circolare
+    _testa(p)
+    cx, cy, r = 350, 175, 70
+    p.C(cx, cy, r, fill=WHITE, outline=p.a, w=7)
+    for rr, n in [(0, 1), (32, 6), (54, 10)]:
+        for k in range(n):
+            t = math.radians(k * 360 / n)
+            p.C(cx + rr * math.cos(t), cy + rr * math.sin(t), 7, fill=p.a)
+    R = 105
+    p.A([cx - R, cy - R, cx + R, cy + R], 20, 75, w=6)
+    a = math.radians(20)
+    tx, ty = cx + R * math.cos(a), cy + R * math.sin(a)
+    dx, dy = math.sin(a), -math.cos(a)
+    nx, ny = math.cos(a), math.sin(a)
+    p.poly([(tx + 26 * dx, ty + 26 * dy), (tx + 14 * nx, ty + 14 * ny), (tx - 14 * nx, ty - 14 * ny)], fill=p.a)
+
+
+STEPS = {f.__name__: f for f in [bagnare, massaggio, posa, risciacquo, asciugamano, sezioni, pettine, lunghezze, calendario, ciotola, spray, balayage, tono, abbonamento, carrello, consegna, gestione, schiuma, spazzola]}
