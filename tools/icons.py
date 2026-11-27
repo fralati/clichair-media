@@ -265,4 +265,36 @@ def barba(p):
             p.L([(fx - rr * math.cos(t), fy - rr * math.sin(t)), (fx + rr * math.cos(t), fy + rr * math.sin(t))], w=5)
 
 
-ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba]}
+def massaggio(p):
+    # massaggio della cute al lavatesta: spazzola da massaggio con setole, linea della cute con follicoli, bolle di schiuma
+    # cute in basso
+    p.R([960, 610, 1400, 770], rad=30, fill=WHITE, outline=p.a, w=8)
+    p.L([(960, 650), (1400, 650)], w=5)
+    for x in [1010, 1090, 1170, 1250, 1330]:
+        p.C(x, 700, 14, outline=p.a, w=5)
+        p.L([(x, 686), (x + 8, 650)], w=5)
+    # spazzola: corpo ovale con setole
+    cx, cy = 1180, 430
+    p.C(cx, cy, 165, fill=WHITE, outline=p.a, w=8)
+    p.C(cx, cy, 120, outline=p.t, w=4)
+    for r, n in [(0, 1), (55, 8), (110, 14)]:
+        for k in range(n):
+            t = math.radians(k * 360 / n + (12 if r == 110 else 0))
+            x, y = cx + r * math.cos(t), cy + r * math.sin(t)
+            p.C(x, y, 13, fill=p.a)
+    # impugnatura ad anello in alto
+    p.A([cx - 70, 200, cx + 70, 330], 180, 360, w=10)
+    # movimento circolare: arco in basso a destra con punta di freccia
+    R = 205
+    p.A([cx - R, cy - R, cx + R, cy + R], 25, 85, w=6)
+    a = math.radians(25)
+    tx, ty = cx + R * math.cos(a), cy + R * math.sin(a)
+    dx, dy = math.sin(a), -math.cos(a)
+    nx, ny = math.cos(a), math.sin(a)
+    p.poly([(tx + 34 * dx, ty + 34 * dy), (tx + 18 * nx, ty + 18 * ny), (tx - 18 * nx, ty - 18 * ny)], fill=p.a)
+    # bolle di schiuma
+    for (bx, by, r) in [(1385, 300, 30), (1415, 375, 18), (985, 560, 22), (1370, 560, 16)]:
+        p.C(bx, by, r, fill=p.t, outline=p.a, w=5)
+
+
+ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio]}
