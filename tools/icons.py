@@ -297,4 +297,30 @@ def massaggio(p):
         p.C(bx, by, r, fill=p.t, outline=p.a, w=5)
 
 
-ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio]}
+def crespo(p):
+    # inverno e crespo: ciocche mosse con piccoli fili crespi, pettine a denti larghi, fiocco di neve
+    # ciocche mosse
+    for k in range(5):
+        x0 = 1040 + k * 52
+        pts = []
+        for i in range(0, 461, 4):
+            y = 250 + i
+            pts.append((x0 + 26 * math.sin(math.radians(i * 1.3 + k * 25)), y))
+        p.L(pts, w=8)
+    # fili crespi intorno alle ciocche (piccoli archi corti)
+    for (fx, fy, s) in [(995, 330, 1), (1010, 450, -1), (990, 580, 1), (1290, 300, -1), (1305, 420, 1), (1295, 540, -1), (1280, 650, 1)]:
+        pts = [(fx + j * 4 * s, fy + 14 * math.sin(math.radians(j * 40))) for j in range(0, 10)]
+        p.L(pts, w=5)
+    # pettine a denti larghi
+    p.R([1000, 735, 1330, 775], rad=12, fill=p.a)
+    for x in range(1022, 1300, 38):
+        p.R([x, 765, x + 16, 830], rad=7, fill=p.a)
+    # fiocco di neve
+    fx, fy, r = 1400, 290, 44
+    for k in range(3):
+        t = math.radians(k * 60)
+        p.L([(fx - r * math.cos(t), fy - r * math.sin(t)), (fx + r * math.cos(t), fy + r * math.sin(t))], w=6)
+    p.C(fx, fy, 8, fill=p.a)
+
+
+ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio, crespo]}
