@@ -323,4 +323,29 @@ def crespo(p):
     p.C(fx, fy, 8, fill=p.a)
 
 
-ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio, crespo]}
+def piastra(p):  # lisciatura con la piastra: ciocche mosse sopra, lisce sotto (04.12.2026)
+    # lisciatura: ciocche mosse sopra la piastra, lisce sotto; piastra generica chiusa sulle ciocche, scintilla di lucentezza
+    xs = [1060, 1110, 1160, 1210, 1260]
+    for k, x0 in enumerate(xs):
+        pts = [(x0 + 22 * math.sin(math.radians(i * 1.6 + k * 30)), 230 + i) for i in range(0, 231, 4)]
+        p.L(pts, w=8)
+        p.L([(pts[-1][0], 460), (x0, 520)], w=8)
+        p.L([(x0, 560), (x0, 810)], w=8)
+    # piastra: due bracci con piastre, cerniera a destra, cavo
+    p.R([990, 455, 1400, 505], rad=22, fill=WHITE, outline=p.a, w=8)
+    p.R([990, 545, 1400, 595], rad=22, fill=WHITE, outline=p.a, w=8)
+    p.R([1010, 500, 1330, 515], rad=6, fill=p.a)
+    p.R([1010, 535, 1330, 550], rad=6, fill=p.a)
+    p.C(1405, 525, 34, fill=p.t, outline=p.a, w=8)
+    p.L([(1435, 535), (1460, 600), (1440, 680), (1465, 760)], w=7)
+    # scintilla
+    sx, sy = 1360, 720
+    for t in (0, 90):
+        a = math.radians(t)
+        p.L([(sx - 34 * math.cos(a), sy - 34 * math.sin(a)), (sx + 34 * math.cos(a), sy + 34 * math.sin(a))], w=7)
+    for t in (45, 135):
+        a = math.radians(t)
+        p.L([(sx - 18 * math.cos(a), sy - 18 * math.sin(a)), (sx + 18 * math.cos(a), sy + 18 * math.sin(a))], w=5)
+
+
+ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio, crespo, piastra]}

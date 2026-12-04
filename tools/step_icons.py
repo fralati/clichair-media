@@ -274,4 +274,23 @@ def spazzola(p):  # shampoo con la spazzola da massaggio della cute (27.11.2026)
     p.poly([(tx + 26 * dx, ty + 26 * dy), (tx + 14 * nx, ty + 14 * ny), (tx - 14 * nx, ty - 14 * ny)], fill=p.a)
 
 
-STEPS = {f.__name__: f for f in [bagnare, massaggio, posa, risciacquo, asciugamano, sezioni, pettine, lunghezze, calendario, ciotola, spray, balayage, tono, abbonamento, carrello, consegna, gestione, schiuma, spazzola]}
+def piastra(p):  # piega e piastra: ciocche mosse sopra, lisce sotto la piastra (04.12.2026)
+    xs = [250, 295, 340, 385, 430]
+    for k, x0 in enumerate(xs):
+        pts = [(x0 + 16 * math.sin(math.radians(i * 2.2 + k * 30)), 100 + i) for i in range(0, 151, 4)]
+        p.L(pts, w=6)
+        p.L([(pts[-1][0], 250), (x0, 290)], w=6)
+        p.L([(x0, 330), (x0, 495)], w=6)
+    p.R([190, 245, 560, 285], rad=18, fill=WHITE, outline=p.a, w=7)
+    p.R([190, 330, 560, 370], rad=18, fill=WHITE, outline=p.a, w=7)
+    p.R([205, 282, 500, 293], rad=5, fill=p.a)
+    p.R([205, 322, 500, 333], rad=5, fill=p.a)
+    p.C(565, 307, 28, fill=p.t, outline=p.a, w=7)
+    p.L([(590, 318), (610, 370), (595, 430), (615, 490)], w=6)
+    sx, sy = 520, 440
+    for t in (0, 90):
+        a = math.radians(t)
+        p.L([(sx - 26 * math.cos(a), sy - 26 * math.sin(a)), (sx + 26 * math.cos(a), sy + 26 * math.sin(a))], w=6)
+
+
+STEPS = {f.__name__: f for f in [bagnare, massaggio, posa, risciacquo, asciugamano, sezioni, pettine, lunghezze, calendario, ciotola, spray, balayage, tono, abbonamento, carrello, consegna, gestione, schiuma, spazzola, piastra]}
