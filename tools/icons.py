@@ -348,4 +348,48 @@ def piastra(p):  # lisciatura con la piastra: ciocche mosse sopra, lisce sotto (
         p.L([(sx - 18 * math.cos(a), sy - 18 * math.sin(a)), (sx + 18 * math.cos(a), sy + 18 * math.sin(a))], w=5)
 
 
-ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio, crespo, piastra]}
+def _luccichio(p, cx, cy, r, w=None):
+    # luccichio a quattro punte
+    k = r * 0.28
+    p.poly([(cx, cy - r), (cx + k, cy - k), (cx + r, cy), (cx + k, cy + k), (cx, cy + r), (cx - k, cy + k), (cx - r, cy), (cx - k, cy - k)], fill=p.a)
+
+def fiala(p):  # trattamento in fiala e lucentezza (08.12.2026)
+    # trattamento in fiala e lucentezza: fiala monodose, ciocca lunga con riflessi di luce
+    # fiala a sinistra
+    x0, x1 = 960, 1090
+    p.R([x0, 430, x1, 760], rad=34, fill=WHITE, outline=p.a, w=8)
+    p.R([x0 + 8, 600, x1 - 8, 752], rad=26, fill=p.t)
+    p.poly([(x0 + 18, 432), (x1 - 18, 432), (1050, 380), (1000, 380)], fill=WHITE, outline=p.a, w=8)
+    p.R([998, 330, 1052, 384], rad=10, fill=p.a)
+    p.R([1008, 270, 1042, 332], rad=12, fill=WHITE, outline=p.a, w=7)
+    p.L([(x0 + 26, 500), (x0 + 26, 570)], w=6)
+    # ciocca lunga ondulata a destra
+    left, right = [], []
+    for i in range(0, 41):
+        y = 230 + i * 14
+        dx = 34 * math.sin(i / 40 * math.pi * 2.2)
+        wdt = 70 - i * 0.9
+        left.append((1270 + dx - wdt, y)); right.append((1270 + dx + wdt, y))
+    p.poly(left + right[::-1], fill=WHITE, outline=p.a, w=8)
+    for off in (-30, 0, 30):
+        pts = []
+        for i in range(2, 39):
+            y = 230 + i * 14
+            dx = 34 * math.sin(i / 40 * math.pi * 2.2)
+            pts.append((1270 + dx + off * (1 - i / 60), y))
+        p.L(pts, w=4)
+    # fascia di luce sulla ciocca
+    band = []
+    for i in range(12, 19):
+        y = 230 + i * 14
+        dx = 34 * math.sin(i / 40 * math.pi * 2.2)
+        band.append((1270 + dx, y))
+    p.L([(x - 40, y) for x, y in band], w=10, c=p.t)
+    # luccichii
+    _luccichio(p, 1410, 330, 34)
+    _luccichio(p, 1440, 470, 22)
+    _luccichio(p, 1150, 300, 26)
+    _luccichio(p, 1400, 640, 26)
+
+
+ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio, crespo, piastra, fiala]}

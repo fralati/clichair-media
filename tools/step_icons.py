@@ -293,4 +293,47 @@ def piastra(p):  # piega e piastra: ciocche mosse sopra, lisce sotto la piastra 
         p.L([(sx - 26 * math.cos(a), sy - 26 * math.sin(a)), (sx + 26 * math.cos(a), sy + 26 * math.sin(a))], w=6)
 
 
-STEPS = {f.__name__: f for f in [bagnare, massaggio, posa, risciacquo, asciugamano, sezioni, pettine, lunghezze, calendario, ciotola, spray, balayage, tono, abbonamento, carrello, consegna, gestione, schiuma, spazzola, piastra]}
+def fiala(p):  # fiala monodose miscelata con acqua nella ciotola (08.12.2026)
+    # miscelare una fiala con acqua: fiala monodose che versa, misurino d'acqua, ciotola con crema
+    # fiala inclinata in alto a sinistra
+    p.poly([(150, 120), (215, 95), (290, 270), (225, 295)], fill=WHITE, outline=p.a, w=7)
+    p.poly([(225, 295), (290, 270), (285, 300), (245, 315)], fill=p.t, outline=p.a, w=6)
+    p.R([118, 92, 160, 130], rad=8, fill=p.a)
+    for (x, y, r) in [(300, 330, 9), (306, 362, 7)]:
+        p.C(x, y, r, fill=p.a)
+    # misurino d'acqua a destra con gocce
+    p.R([500, 150, 590, 330], rad=14, fill=WHITE, outline=p.a, w=7)
+    p.R([504, 230, 586, 326], rad=10, fill=p.t)
+    for y in [190, 230, 270]:
+        p.L([(500, y), (530, y)], w=5)
+    p.poly([(470, 300), (458, 326), (482, 326)], fill=p.a)
+    p.C(470, 332, 12, fill=p.a)
+    # ciotola con crema in basso
+    cx, cy, rx, ry = 340, 400, 210, 110
+    body = [(cx + rx * math.cos(math.radians(a)), cy + ry * math.sin(math.radians(a))) for a in range(0, 181, 4)]
+    p.poly(body, fill=WHITE, outline=p.a, w=8)
+    p.R([cx - rx, cy - 28, cx + rx, cy + 28], rad=28, fill=p.t, outline=p.a, w=8)
+    p.R([cx - 60, cy + ry - 6, cx + 60, cy + ry + 18], rad=10, fill=p.a)
+    # spirale della miscela
+    p.A([cx - 60, cy - 16, cx + 60, cy + 16], 180, 360, w=5)
+
+
+def radici_punte(p):  # applicare dalle radici alle punte con la spazzola (08.12.2026)
+    # applicare dalle radici alle punte con una spazzola: ciocca lunga tutta a puntini, spazzola, freccia
+    p.R([280, 90, 380, 500], rad=50, fill=WHITE, outline=p.a, w=7)
+    for row, y in enumerate(range(125, 485, 30)):
+        for x in range(300 + (row % 2) * 14, 370, 28):
+            p.C(x, y, 7, fill=p.a)
+    # spazzola generica a sinistra
+    p.R([110, 170, 210, 300], rad=30, fill=WHITE, outline=p.a, w=7)
+    for x in (135, 160, 185):
+        for y in (195, 230, 265):
+            p.C(x, y, 6, fill=p.a)
+    p.R([140, 300, 180, 470], rad=18, fill=p.a)
+    # freccia dalle radici alle punte
+    p.L([(460, 110), (460, 470)], w=8)
+    p.poly([(438, 460), (482, 460), (460, 500)], fill=p.a)
+    p.L([(440, 110), (480, 110)], w=8)
+
+
+STEPS = {f.__name__: f for f in [bagnare, massaggio, posa, risciacquo, asciugamano, sezioni, pettine, lunghezze, calendario, ciotola, spray, balayage, tono, abbonamento, carrello, consegna, gestione, schiuma, spazzola, piastra, fiala, radici_punte]}
