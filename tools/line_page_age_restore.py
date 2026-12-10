@@ -18,6 +18,7 @@ LINKS = {
 }
 EXTRA_CSS = ("@media (min-width:1001px){.cca.cca-P .cca-pillars{grid-template-columns:repeat(2,minmax(0,1fr))!important}}"
              "@media (min-width:1280px){.cca.cca-P .cca-pillars{grid-template-columns:repeat(4,minmax(0,1fr))!important}}")
+HERO = {"url": "https://cdn.shopify.com/s/files/1/0275/5326/7850/files/banner-nika-age_restore-hyalu-01.png?v=1761663960", "w": 2048, "h": 1152, "pos": "30% 22%"}
 BAND = {"url": "https://cdn.shopify.com/s/files/1/0275/5326/7850/files/clichair_banner_radiance-01.jpg?v=1787384842&width=1600", "w": 1376, "h": 768}
 CDN = "https://cdn.shopify.com/s/files/1/0275/5326/7850/files/"
 CARDS = [
@@ -29,6 +30,7 @@ CARDS = [
 
 T = {}
 T["en"] = dict(
+    hero=dict(eye="NIKA · Hair care range", title="Age Restore", sub="Hyaluronic acid care", points=["Sodium Hyaluronate in every product", "Radiance vials, once a month", "Shampoo, conditioner and Hyalu for home"], shop="Shop the range", pro="Activate your PRO account", note="Free · online verification", login="Already registered? Log in", alt="A smiling woman with long brown hair holding NIKA Hyalu spray"),
     pre="", page_title="NIKA Age Restore",
     meta_title="NIKA Age Restore: hyaluronic acid for dry hair | cliCHair",
     meta_description="NIKA Age Restore with hyaluronic acid for dry, dull hair: Radiance vials once a month, shampoo, Deep Conditioner and Hyalu. How to use the line.",
@@ -72,6 +74,7 @@ T["en"] = dict(
                pro="PRO account"),
 )
 T["it"] = dict(
+    hero=dict(eye="NIKA · Gamma di cura", title="Age Restore", sub="Cura all'acido ialuronico", points=["Sodium Hyaluronate in ogni prodotto", "Fiale Radiance, una volta al mese", "Shampoo, balsamo e Hyalu per casa"], shop="Acquista la gamma", pro="Attiva il tuo account PRO", note="Gratis · verifica online", login="Già registrato? Accedi", alt="Una donna sorridente con i capelli castani lunghi tiene in mano lo spray NIKA Hyalu"),
     pre="/it", page_title="NIKA Age Restore",
     meta_title="NIKA Age Restore, acido ialuronico capelli secchi | cliCHair",
     meta_description="NIKA Age Restore con acido ialuronico per capelli secchi e opachi: fiale Radiance una volta al mese, shampoo, Deep Conditioner e Hyalu. Come si usa.",
@@ -115,6 +118,7 @@ T["it"] = dict(
                pro="Account PRO"),
 )
 T["de"] = dict(
+    hero=dict(eye="NIKA · Pflegesortiment", title="Age Restore", sub="Pflege mit Hyaluronsäure", points=["Sodium Hyaluronate in jedem Produkt", "Radiance-Ampullen, einmal im Monat", "Shampoo, Conditioner und Hyalu für zu Hause"], shop="Sortiment kaufen", pro="PRO-Konto aktivieren", note="Kostenlos · Online-Prüfung", login="Bereits registriert? Anmelden", alt="Eine lächelnde Frau mit langen braunen Haaren hält das Spray NIKA Hyalu"),
     pre="/de", page_title="NIKA Age Restore",
     meta_title="NIKA Age Restore: Hyaluronsäure für trockenes Haar | cliCHair",
     meta_description="NIKA Age Restore mit Hyaluronsäure für trockenes Haar: Radiance-Ampullen einmal im Monat, Shampoo, Deep Conditioner und Hyalu. So wird die Linie angewendet.",
@@ -158,6 +162,7 @@ T["de"] = dict(
                pro="PRO-Konto"),
 )
 T["fr"] = dict(
+    hero=dict(eye="NIKA · Gamme de soin", title="Age Restore", sub="Soin à l'acide hyaluronique", points=["Sodium Hyaluronate dans chaque produit", "Ampoules Radiance, une fois par mois", "Shampoing, après-shampoing et Hyalu pour la maison"], shop="Acheter la gamme", pro="Activez votre compte PRO", note="Gratuit · vérification en ligne", login="Déjà inscrit" + NB + "? Se connecter", alt="Une femme souriante aux longs cheveux châtains tient le spray NIKA Hyalu"),
     pre="/fr", page_title="NIKA Age Restore",
     meta_title="NIKA Age Restore" + NB + ": cheveux secs et ternes | cliCHair",
     meta_description="NIKA Age Restore à l'acide hyaluronique pour cheveux secs et ternes" + NB + ": ampoules Radiance une fois par mois, shampoing, Deep Conditioner et Hyalu.",

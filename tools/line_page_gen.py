@@ -8,6 +8,9 @@
 import importlib.util, json, os, re, sys
 
 CSS_LINK = '<link rel="stylesheet" href="https://cdn.shopify.com/s/files/1/0275/5326/7850/files/2611111452_clichair-about-us-v3.css?v=1794405203">'
+# CSS comune delle pagine gamma (corpo + pseudo hero), generato con:  python3 tools/line_page_gen.py --css <file>
+# Ogni modifica = file nuovo con nome AAMMGGhhmm (repository assets/ -> fileCreate dall'URL raw) e URL nuovo qui sotto.
+RANGE_CSS_LINK = '<link rel="stylesheet" href="https://cdn.shopify.com/s/files/1/0275/5326/7850/files/2612101600_clichair-range-pages-v1.css?v=1796914322">'
 
 
 def base_css(p):
@@ -26,6 +29,32 @@ def base_css(p):
     return c.replace("cca-P", "cca-" + p)
 
 
+def hero_css(p):
+    c = (".cca.cca-P .cca-hero{position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;min-height:clamp(440px,44vw,620px)!important;margin:0 0 28px!important;border-radius:var(--r,28px)!important;overflow:hidden!important;background:#1b1b1b!important;color:#fff!important}"
+         ".cca.cca-P .cca-hero-media{position:absolute!important;inset:0!important;margin:0!important}"
+         ".cca.cca-P .cca-hero-media img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:var(--hero-pos,30% center)!important;margin:0!important;max-width:none!important}"
+         ".cca.cca-P .cca-hero-media:after{content:''!important;position:absolute!important;inset:0!important;background:linear-gradient(270deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.08) 72%,rgba(0,0,0,0) 100%)!important}"
+         ".cca.cca-P .cca-hero-in{position:relative!important;z-index:1!important;width:min(560px,48%)!important;padding:48px 56px 48px 0!important}"
+         ".cca.cca-P .cca-hero-eye{margin:0 0 14px!important;font-size:.78rem!important;font-weight:700!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:rgba(255,255,255,.8)!important}"
+         ".cca.cca-P .cca-hero h1{margin:0!important;color:#fff!important;font-family:var(--font-accent--family,inherit)!important;font-weight:900!important;font-size:clamp(3rem,6.2vw,6.2rem)!important;line-height:.86!important;letter-spacing:-.035em!important;text-transform:uppercase!important}"
+         ".cca.cca-P .cca-hero h1 span{display:block!important;margin-top:12px!important;font-family:var(--font-body--family,inherit)!important;font-weight:400!important;font-size:clamp(1.25rem,2.3vw,2.2rem)!important;line-height:1.05!important;letter-spacing:-.01em!important}"
+         ".cca.cca-P .cca-hero-pts{list-style:none!important;margin:24px 0 0!important;padding:0!important}"
+         ".cca.cca-P .cca-hero-pts li{margin:0 0 6px!important;padding:0 0 0 26px!important;position:relative!important;font-weight:800!important;font-size:.98rem!important;line-height:1.25!important;text-transform:uppercase!important;letter-spacing:-.005em!important;color:#fff!important}"
+         ".cca.cca-P .cca-hero-pts li:before{content:'\\2713'!important;position:absolute!important;left:0!important;top:0!important;color:#fff!important}"
+         ".cca.cca-P .cca-hero-btns{display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin:26px 0 0!important}"
+         ".cca.cca-P .cca-hero-btns a{display:inline-flex!important;align-items:center!important;padding:13px 22px!important;border-radius:999px!important;font-size:.8rem!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase!important;text-decoration:none!important}"
+         ".cca.cca-P .cca-hero-btns .cca-h-shop{background:#fff!important;color:#333!important}"
+         ".cca.cca-P .cca-hero-btns .cca-h-pro{background:#a02222!important;color:#fff!important}"
+         ".cca.cca-P .cca-hero-note{margin:12px 0 0!important;font-size:.74rem!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:rgba(255,255,255,.82)!important}"
+         ".cca.cca-P .cca-hero-note a{color:#fff!important;text-decoration:underline!important;text-transform:none!important;letter-spacing:0!important;font-size:.82rem!important}"
+         "@media (max-width:749px){.cca.cca-P .cca-hero{display:block!important;min-height:0!important;border-radius:20px!important}"
+         ".cca.cca-P .cca-hero-media{position:relative!important;height:62vw!important;max-height:360px!important}"
+         ".cca.cca-P .cca-hero-media:after{background:linear-gradient(0deg,rgba(27,27,27,1) 0%,rgba(27,27,27,0) 45%)!important}"
+         ".cca.cca-P .cca-hero-in{width:auto!important;padding:4px 22px 26px!important;margin-top:-28px!important}"
+         ".cca.cca-P .cca-hero-btns a{width:100%!important;justify-content:center!important}}")
+    return c.replace("cca-P", "cca-" + p)
+
+
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -37,9 +66,16 @@ def build(D, lang):
     h = []
     h.append("<!-- cliCHair | %s page body v1 (%s). Language: %s. Sits below the theme hero (template page.%s). Edit via API only, never from the visual editor. Generator: clichair-media tools/line_page_gen.py + %s. -->"
              % (D.NAME.upper(), D.VERSION_DATE, lang.upper(), D.TEMPLATE, D.DATAFILE))
-    h.append(CSS_LINK)
-    h.append("<style>%s%s</style>" % (base_css(P), D.EXTRA_CSS.replace("cca-P", "cca-" + P)))
-    h.append('<div class="cca cca-%s">' % P)
+    h.append(CSS_LINK + RANGE_CSS_LINK)
+    h.append("<style>%s</style>" % D.EXTRA_CSS.replace("cca-P", "cca-" + P))
+    h.append('<div class="cca cca-range cca-%s">' % P)
+    if getattr(D, "HERO", None):
+        H = D.HERO; hh = t["hero"]
+        srcset = ", ".join("%s&width=%d %dw" % (H["url"], w, w) for w in (800, 1200, 1600, 2048) if w <= H["w"])
+        h.append('<section class="cca-hero" style="--hero-pos:%s" aria-label="%s"><figure class="cca-hero-media"><img src="%s&width=1600" srcset="%s" sizes="(max-width: 749px) 100vw, 1300px" alt="%s" width="%d" height="%d" fetchpriority="high"></figure><div class="cca-hero-in"><p class="cca-hero-eye">%s</p><h1>%s<span>%s</span></h1><ul class="cca-hero-pts">%s</ul><p class="cca-hero-btns"><a class="cca-h-shop" href="%s">%s</a><a class="cca-h-pro" href="%s">%s</a></p><p class="cca-hero-note">%s · <a href="https://account.clichair.com">%s</a></p></div></section>'
+                 % (H.get("pos", "30% center"), esc(hh["title"]), H["url"], srcset, esc(hh["alt"]).replace('"', "&quot;"), H["w"], H["h"],
+                    esc(hh["eye"]), esc(hh["title"]), esc(hh["sub"]), "".join("<li>%s</li>" % esc(x) for x in hh["points"]),
+                    L("/collections/" + D.COLL), esc(hh["shop"]), L("/pages/pro-login"), esc(hh["pro"]), esc(hh["note"]), esc(hh["login"])))
     h.append('<ul class="cca-facts">' + "".join('<li><b>%s</b><span>%s</span></li>' % (esc(b), esc(s)) for b, s in t["facts"]) + "</ul>")
     nav = t["nav"]
     ids = ["%s-line" % P, "%s-proto" % P, "%s-products" % P, "%s-faq" % P]
@@ -114,6 +150,9 @@ def check(lang, html_s, meta):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--css":
+        open(sys.argv[2], "w").write("/* cliCHair | pagine gamma: regole comuni (corpo + pseudo hero). Generato da tools/line_page_gen.py --css. Usato con il CSS About us v3. */\n" + base_css("range") + hero_css("range") + "\n")
+        sys.exit(0)
     spec = importlib.util.spec_from_file_location("data", sys.argv[1])
     D = importlib.util.module_from_spec(spec); spec.loader.exec_module(D)
     out = sys.argv[2]; os.makedirs(out, exist_ok=True)
