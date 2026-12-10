@@ -59,6 +59,16 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def render_hero(D, t, L):
+    """Pseudo hero delle pagine gamma (markup comune; stile nel CSS comune .cca-range)."""
+    H = D.HERO; hh = t["hero"]
+    srcset = ", ".join("%s&width=%d %dw" % (H["url"], w, w) for w in (800, 1200, 1600, 2048) if w <= H["w"])
+    return ('<section class="cca-hero" style="--hero-pos:%s" aria-label="%s"><figure class="cca-hero-media"><img src="%s&width=1600" srcset="%s" sizes="(max-width: 749px) 100vw, 1300px" alt="%s" width="%d" height="%d" fetchpriority="high"></figure><div class="cca-hero-in"><p class="cca-hero-eye">%s</p><h1>%s<span>%s</span></h1><ul class="cca-hero-pts">%s</ul><p class="cca-hero-btns"><a class="cca-h-shop" href="%s">%s</a><a class="cca-h-pro" href="%s">%s</a></p><p class="cca-hero-note">%s · <a href="https://account.clichair.com">%s</a></p></div></section>'
+            % (H.get("pos", "30% center"), esc(hh["title"]), H["url"], srcset, esc(hh["alt"]).replace('"', "&quot;"), H["w"], H["h"],
+               esc(hh["eye"]), esc(hh["title"]), esc(hh["sub"]), "".join("<li>%s</li>" % esc(x) for x in hh["points"]),
+               L("/collections/" + D.COLL), esc(hh["shop"]), L("/pages/pro-login"), esc(hh["pro"]), esc(hh["note"]), esc(hh["login"])))
+
+
 def build(D, lang):
     t = D.T[lang]; P = D.PREFIX; pre = t["pre"]
     L = lambda path: pre + path
@@ -70,12 +80,7 @@ def build(D, lang):
     h.append("<style>%s</style>" % D.EXTRA_CSS.replace("cca-P", "cca-" + P))
     h.append('<div class="cca cca-range cca-%s">' % P)
     if getattr(D, "HERO", None):
-        H = D.HERO; hh = t["hero"]
-        srcset = ", ".join("%s&width=%d %dw" % (H["url"], w, w) for w in (800, 1200, 1600, 2048) if w <= H["w"])
-        h.append('<section class="cca-hero" style="--hero-pos:%s" aria-label="%s"><figure class="cca-hero-media"><img src="%s&width=1600" srcset="%s" sizes="(max-width: 749px) 100vw, 1300px" alt="%s" width="%d" height="%d" fetchpriority="high"></figure><div class="cca-hero-in"><p class="cca-hero-eye">%s</p><h1>%s<span>%s</span></h1><ul class="cca-hero-pts">%s</ul><p class="cca-hero-btns"><a class="cca-h-shop" href="%s">%s</a><a class="cca-h-pro" href="%s">%s</a></p><p class="cca-hero-note">%s · <a href="https://account.clichair.com">%s</a></p></div></section>'
-                 % (H.get("pos", "30% center"), esc(hh["title"]), H["url"], srcset, esc(hh["alt"]).replace('"', "&quot;"), H["w"], H["h"],
-                    esc(hh["eye"]), esc(hh["title"]), esc(hh["sub"]), "".join("<li>%s</li>" % esc(x) for x in hh["points"]),
-                    L("/collections/" + D.COLL), esc(hh["shop"]), L("/pages/pro-login"), esc(hh["pro"]), esc(hh["note"]), esc(hh["login"])))
+        h.append(render_hero(D, t, L))
     h.append('<ul class="cca-facts">' + "".join('<li><b>%s</b><span>%s</span></li>' % (esc(b), esc(s)) for b, s in t["facts"]) + "</ul>")
     nav = t["nav"]
     ids = ["%s-line" % P, "%s-proto" % P, "%s-products" % P, "%s-faq" % P]
