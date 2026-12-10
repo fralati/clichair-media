@@ -1,11 +1,12 @@
-# Prepara le variabili per pageCreate / translationsRegister / verifica di una pagina linea (uso nella cartella di output di line_page_gen.py; handle e template sono quelli di Age Restore: adattarli per una nuova linea).
+# Prepara le variabili per pageCreate / translationsRegister / verifica di una pagina gamma (uso nella cartella di output di line_page_gen.py).
+# create: python3 line_page_upload_prep.py create <handle> [template]   (template predefinito: gamma, modello unico delle pagine gamma dal 10.12.2026)
 import json, sys, hashlib
 M = json.load(open("meta.json"))
 mode = sys.argv[1]
 if mode == "create":
     en = open("en.html").read()
-    v = {"page": {"title": M["en"]["title"], "handle": "nika-age-restore", "body": en, "isPublished": False,
-                  "templateSuffix": "age-restore",
+    v = {"page": {"title": M["en"]["title"], "handle": sys.argv[2], "body": en, "isPublished": False,
+                  "templateSuffix": (sys.argv[3] if len(sys.argv) > 3 else "gamma"),
                   "metafields": [{"namespace": "global", "key": "title_tag", "type": "single_line_text_field", "value": M["en"]["meta_title"]},
                                  {"namespace": "global", "key": "description_tag", "type": "multi_line_text_field", "value": M["en"]["meta_description"]}]}}
     open("create.json", "w").write(json.dumps(v, ensure_ascii=True)); print("create.json", len(json.dumps(v, ensure_ascii=True)))
