@@ -5,6 +5,7 @@
 # Shampoo 1000 contiene Sodium Laureth Sulfate: "senza SLES/SLS" solo per lo Shampoo 250.
 # Regola del 10.12.2026: nessun "(PRO)" / "riservato ai PRO" sulle pagine gamma.
 # Hero: la modella e' a sinistra nell'immagine, quindi schema comune (testo a destra).
+# Titolo H1 ridotto (EXTRA_CSS): 'K-PERFECTION' a 6.2rem andava a capo nella colonna del hero su computer; nowrap perche' il trattino spezzava 'K-' / 'PERFECTION'.
 NB = " "
 NAME = "NIKA K-Perfection"
 VERSION_DATE = "2026-12-10"
@@ -20,7 +21,8 @@ LINKS = {
 }
 EXTRA_CSS = ("@media (min-width:1001px){.cca.cca-P .cca-pillars{grid-template-columns:repeat(2,minmax(0,1fr))!important}}"
              "@media (min-width:1280px){.cca.cca-P .cca-pillars{grid-template-columns:repeat(4,minmax(0,1fr))!important}}"
-             ".cca.cca-P .cca-band-img img{object-position:center 22%!important}")
+             ".cca.cca-P .cca-band-img img{object-position:center 22%!important}"
+             ".cca.cca-P .cca-hero h1{font-size:clamp(2.6rem,5vw,4.6rem)!important;white-space:nowrap!important}.cca.cca-P .cca-hero h1 span{white-space:normal!important}")
 HERO = {"url": "https://cdn.shopify.com/s/files/1/0275/5326/7850/files/banner-nika-kperfection-breakless-01_1.png?v=1776621606", "w": 2048, "h": 1152, "pos": "25% 20%"}
 BAND = {"url": "https://cdn.shopify.com/s/files/1/0275/5326/7850/files/nika-keratin-ultimate-01.png?v=1758531156&width=1600", "w": 1024, "h": 1024}
 CDN = "https://cdn.shopify.com/s/files/1/0275/5326/7850/files/"
