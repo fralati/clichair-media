@@ -3,13 +3,14 @@
 # Strongly Hair Wax, Strongly Blue, Strongly Red, Spider Hair Wax), lette il 10.12.2026.
 # Le 3 cere opache (Loud Matte Paste, Matte Holding Paste, Matt Modeling Hair Wax) sono ARCHIVED: non citate.
 # Tenuta, effetto, tipo di capelli, dosi (circa 3 ml; circa 33 applicazioni Glowing, circa 30 Strongly e Spider) dalle schede.
-# Niente "anti-giallo" per Strongly Blue e niente "ravviva i riflessi" per le cere colorate: le schede non lo dicono.
+# Strongly Blue: pigmento blu CI 42090 nell'INCI; Francesco (11.12.2026) conferma l'effetto anti-giallo su capelli grigi:
+# si scrive come attenuazione visiva dei toni gialli. Niente "ravviva i riflessi" per le altre cere colorate.
 # Linea visibile anche ai privati: la pagina parla a barbieri, saloni e clienti finali.
 # Hero: foto Spider in barbershop, ragazzo al centro-destra: testo a sinistra (variante come Fairy Silk).
 # Fascia: foto Glowing (uomo con il vasetto), taglio sul volto.
 NB = " "
 NAME = "Edelstein Xflex Wax"
-VERSION_DATE = "2026-12-10"
+VERSION_DATE = "2026-12-11"
 TEMPLATE = "gamma"
 DATAFILE = "line_page_xflex_wax.py"
 PREFIX = "xfw"
@@ -18,6 +19,7 @@ HANDLE = "edelstein-xflex-wax"
 LINKS = {
     "edel": "/pages/edelstein-hair-cosmetics-factory",
     "xflex": "/collections/xflex",
+    "gel": "/pages/edelstein-xflex-gel",
     "ship": "/policies/shipping-policy",
 }
 EXTRA_CSS = ("@media (min-width:1001px){.cca.cca-P .cca-pillars{grid-template-columns:repeat(2,minmax(0,1fr))!important}}"
@@ -50,7 +52,7 @@ T["en"] = dict(
     nav=["On this page", "The range", "How to choose", "The products", "Questions"],
     h1="Three families of wax, one for every style",
     intro=['Xflex Wax is the hair wax range of the <a href="{xflex}">Xflex</a> line by <a href="{edel}">Edelstein</a>: seven 100 ml waxes in three families. Glowing gives a medium, flexible hold with a shiny finish, Strongly gives maximum hold with a shiny finish, and Spider is the fibre wax, with an extra strong hold and a semi-gloss finish.',
-           "Glowing and Strongly also come in tinted versions: Glowing Orange for blonde, golden brown and copper hair, Glowing Brown for brown and dark hair, Strongly Blue and Strongly Red for those who choose a coloured wax. All seven are used at the barbershop, in the salon and at home, and they wash out with shampoo."],
+           "Glowing and Strongly also come in tinted versions: Glowing Orange for blonde, golden brown and copper hair, Glowing Brown for brown and dark hair, Strongly Blue, whose blue pigment visually softens yellowish tones on grey, white and blonde hair, and Strongly Red, the red version. All seven are used at the barbershop, in the salon and at home, and they wash out with shampoo."],
     shop="Shop Xflex Wax",
     h2="Choose by hold, finish and colour",
     lead2="Hold, finish and use as set out on each product page.",
@@ -59,7 +61,7 @@ T["en"] = dict(
            ("Maximum hold · shiny", "Strongly Hair Wax", "For structured, defined styles and unruly hair, on dry or slightly damp hair. Concentrate on the ends and the most unruly sections, adding product gradually."),
            ("Extra strong · semi-gloss", "Spider Hair Wax", "The fibre wax for spiky, tousled and textured styles: on completely dry hair, spread between the palms to open up the fibres, then work from roots to ends."),
            ("Tinted · medium hold", "Glowing Orange and Glowing Brown", "The Glowing wax with an orange tint for blonde, golden brown and copper hair, or a brown tint for brown and dark hair. The tint shows more on light, bleached or porous hair."),
-           ("Coloured · maximum hold", "Strongly Blue and Strongly Red", "The Strongly wax in a blue or a red version, on damp or dry hair, for those who choose a coloured wax. Both wash out with shampoo."),
+           ("Coloured · maximum hold", "Strongly Blue and Strongly Red", "The Strongly wax in a blue or a red version, on damp or dry hair. The blue pigment of Strongly Blue visually softens yellowish tones on grey, white and blonde hair. Both wash out with shampoo."),
            ("Fix and wash out", "Power Spray and Shampoo Ghiaccio", "To fix the style further, Xflex Power Spray, the extra strong matte hairspray of the line. To wash out styling products, Xflex Shampoo Ghiaccio, the 1000 ml menthol shampoo.")],
     band_alt="A man smiling and holding a jar of Xflex Glowing Hair Wax",
     h3="Seven waxes, 100 ml each",
@@ -76,7 +78,7 @@ T["en"] = dict(
            dict(title="Xflex Glowing Brown", sub="Medium hold, shiny finish, brown tint.", alt="Xflex Glowing Brown 100 ml",
                 li=["For brown and dark hair, natural or coloured.", "The tint shows more on light, bleached or porous hair."], link="See Glowing Brown"),
            dict(title="Xflex Strongly Blue", sub="Maximum hold, shiny finish, blue.", alt="Xflex Strongly Blue 100 ml",
-                li=["The blue version of the Strongly wax, with panthenol.", "Damp or dry hair; washes out with shampoo."], link="See Strongly Blue"),
+                li=["Blue pigment that visually softens yellowish tones on grey and blonde hair.", "With panthenol; damp or dry hair, washes out with shampoo."], link="See Strongly Blue"),
            dict(title="Xflex Strongly Red", sub="Maximum hold, shiny finish, red.", alt="Xflex Strongly Red 100 ml",
                 li=["The red version of the Strongly wax, with grape leaf extract.", "Damp or dry hair; the red colour washes out with shampoo."], link="See Strongly Red")],
     h4="Xflex Wax: the essentials",
@@ -89,7 +91,7 @@ T["en"] = dict(
          ("How are the waxes removed?", "With shampoo; Xflex Shampoo Ghiaccio, the 1000 ml menthol shampoo of the same line, is the one to recommend for washing out styling products.")],
     final=dict(h="The right hold for every cut",
                p="Ask clichAIr from the AIr badge on every page, or on WhatsApp. Private clients order without registering; barbers and salons activate their PRO account for free, verified online.",
-               links='Discover the whole <a href="{xflex}">Xflex</a> line and the <a href="{edel}">Edelstein</a> brand, or read the <a href="{ship}">shipping conditions</a>.',
+               links='Discover the <a href="{gel}">Xflex Gel</a> range, the whole <a href="{xflex}">Xflex</a> line and the <a href="{edel}">Edelstein</a> brand, or read the <a href="{ship}">shipping conditions</a>.',
                pro="PRO account"),
 )
 T["it"] = dict(
@@ -102,7 +104,7 @@ T["it"] = dict(
     nav=["In questa pagina", "La gamma", "Come scegliere", "I prodotti", "Domande"],
     h1="Tre famiglie di cere, una per ogni stile",
     intro=['Xflex Wax è la gamma di cere per capelli della linea <a href="{xflex}">Xflex</a> di <a href="{edel}">Edelstein</a>: sette cere da 100 ml in tre famiglie. Glowing dà una tenuta media e flessibile con effetto lucido, Strongly una tenuta massima con effetto lucido, e Spider è la cera fibrosa, con tenuta extra forte ed effetto semi-lucido.',
-           "Glowing e Strongly esistono anche in versione colorata: Glowing Orange per capelli biondi, castano dorato e ramati, Glowing Brown per capelli castani e scuri, Strongly Blue e Strongly Red per chi sceglie una cera colorata. Tutte e sette si usano in barbershop, in salone e a casa, e si lavano via con lo shampoo."],
+           "Glowing e Strongly esistono anche in versione colorata: Glowing Orange per capelli biondi, castano dorato e ramati, Glowing Brown per capelli castani e scuri, Strongly Blue, il cui pigmento blu attenua visivamente i toni gialli sui capelli grigi, bianchi e biondi, e Strongly Red, la versione rossa. Tutte e sette si usano in barbershop, in salone e a casa, e si lavano via con lo shampoo."],
     shop="Acquista Xflex Wax",
     h2="Scegli per tenuta, effetto e colore",
     lead2="Tenuta, effetto e uso secondo le indicazioni di ogni scheda prodotto.",
@@ -111,7 +113,7 @@ T["it"] = dict(
            ("Tenuta massima · lucido", "Strongly Hair Wax", "Per stili strutturati e definiti e capelli ribelli, su capelli asciutti o leggermente umidi. Insisti su punte e ciocche più ribelli, aggiungendo il prodotto poco alla volta."),
            ("Extra forte · semi-lucido", "Spider Hair Wax", "La cera fibrosa per stili a punta, spettinati e con texture: su capelli completamente asciutti, stendila tra i palmi per aprire le fibre, poi lavora dalle radici alle punte."),
            ("Colorata · tenuta media", "Glowing Orange e Glowing Brown", "La cera Glowing con una tinta arancione per capelli biondi, castano dorato e ramati, o una tinta marrone per capelli castani e scuri. Su capelli chiari, decolorati o porosi la tinta si vede di più."),
-           ("Colorata · tenuta massima", "Strongly Blue e Strongly Red", "La cera Strongly in versione blu o rossa, su capelli umidi o asciutti, per chi sceglie una cera colorata. Entrambe si lavano via con lo shampoo."),
+           ("Colorata · tenuta massima", "Strongly Blue e Strongly Red", "La cera Strongly in versione blu o rossa, su capelli umidi o asciutti. Il pigmento blu di Strongly Blue attenua visivamente i toni gialli sui capelli grigi, bianchi e biondi. Entrambe si lavano via con lo shampoo."),
            ("Fissare e lavare via", "Power Spray e Shampoo Ghiaccio", "Per fissare ancora la piega, Xflex Power Spray, la lacca extra forte opaca della linea. Per lavare via i prodotti di styling, Xflex Shampoo Ghiaccio, lo shampoo al mentolo da 1000 ml.")],
     band_alt="Un uomo sorride e tiene in mano un vasetto di Xflex Glowing Hair Wax",
     h3="Sette cere, tutte da 100 ml",
@@ -128,7 +130,7 @@ T["it"] = dict(
            dict(title="Xflex Glowing Brown", sub="Tenuta media, effetto lucido, tinta marrone.", alt="Xflex Glowing Brown 100 ml",
                 li=["Per capelli castani e scuri, naturali o colorati.", "Su capelli chiari, decolorati o porosi la tinta si vede di più."], link="Vedi Glowing Brown"),
            dict(title="Xflex Strongly Blue", sub="Tenuta massima, effetto lucido, blu.", alt="Xflex Strongly Blue 100 ml",
-                li=["La versione blu della cera Strongly, con pantenolo.", "Capelli umidi o asciutti; si lava via con lo shampoo."], link="Vedi Strongly Blue"),
+                li=["Pigmento blu che attenua visivamente i toni gialli su capelli grigi e biondi.", "Con pantenolo; capelli umidi o asciutti, si lava via con lo shampoo."], link="Vedi Strongly Blue"),
            dict(title="Xflex Strongly Red", sub="Tenuta massima, effetto lucido, rossa.", alt="Xflex Strongly Red 100 ml",
                 li=["La versione rossa della cera Strongly, con estratto di foglie di vite.", "Capelli umidi o asciutti; il colore rosso si lava via con lo shampoo."], link="Vedi Strongly Red")],
     h4="Xflex Wax: l'essenziale",
@@ -141,7 +143,7 @@ T["it"] = dict(
          ("Come si tolgono le cere?", "Con lo shampoo; Xflex Shampoo Ghiaccio, lo shampoo al mentolo da 1000 ml della stessa linea, è quello da consigliare per lavare via i prodotti di styling.")],
     final=dict(h="La tenuta giusta per ogni taglio",
                p="Chiedi a clichAIr dal badge AIr su ogni pagina, o su WhatsApp. I privati ordinano senza registrarsi; barbieri e saloni attivano gratis l'account PRO, verificato online.",
-               links='Scopri tutta la linea <a href="{xflex}">Xflex</a> e il marchio <a href="{edel}">Edelstein</a>, oppure leggi le <a href="{ship}">condizioni di spedizione</a>.',
+               links='Scopri la gamma <a href="{gel}">Xflex Gel</a>, tutta la linea <a href="{xflex}">Xflex</a> e il marchio <a href="{edel}">Edelstein</a>, oppure leggi le <a href="{ship}">condizioni di spedizione</a>.',
                pro="Account PRO"),
 )
 T["de"] = dict(
@@ -154,7 +156,7 @@ T["de"] = dict(
     nav=["Auf dieser Seite", "Das Sortiment", "Die Wahl", "Die Produkte", "Fragen"],
     h1="Drei Wachsfamilien, eine für jeden Stil",
     intro=['Xflex Wax ist das Haarwachs-Sortiment der Linie <a href="{xflex}">Xflex</a> von <a href="{edel}">Edelstein</a>: sieben Wachse zu 100 ml in drei Familien. Glowing gibt mittleren, flexiblen Halt mit glänzendem Finish, Strongly maximalen Halt mit glänzendem Finish, und Spider ist das Faserwachs, mit extra starkem Halt und halbglänzendem Finish.',
-           "Glowing und Strongly gibt es auch getönt: Glowing Orange für blondes, goldbraunes und kupferfarbenes Haar, Glowing Brown für braunes und dunkles Haar, Strongly Blue und Strongly Red für alle, die ein farbiges Wachs wählen. Alle sieben werden im Barbershop, im Salon und zu Hause verwendet und lassen sich mit Shampoo auswaschen."],
+           "Glowing und Strongly gibt es auch getönt: Glowing Orange für blondes, goldbraunes und kupferfarbenes Haar, Glowing Brown für braunes und dunkles Haar, Strongly Blue, dessen blaues Pigment Gelbstiche auf grauem, weissem und blondem Haar optisch abschwächt, und Strongly Red, die rote Version. Alle sieben werden im Barbershop, im Salon und zu Hause verwendet und lassen sich mit Shampoo auswaschen."],
     shop="Xflex Wax kaufen",
     h2="Nach Halt, Finish und Farbe wählen",
     lead2="Halt, Finish und Anwendung wie auf jeder Produktseite beschrieben.",
@@ -163,7 +165,7 @@ T["de"] = dict(
            ("Maximaler Halt · glänzend", "Strongly Hair Wax", "Für strukturierte, definierte Stylings und widerspenstiges Haar, auf trockenem oder leicht feuchtem Haar. Auf Spitzen und widerspenstige Partien konzentrieren und das Produkt nach und nach zugeben."),
            ("Extra stark · halbglänzend", "Spider Hair Wax", "Das Faserwachs für stachelige, zerzauste und texturierte Stylings: auf vollständig trockenem Haar zwischen den Handflächen verteilen, um die Fasern zu öffnen, dann vom Ansatz bis in die Spitzen einarbeiten."),
            ("Getönt · mittlerer Halt", "Glowing Orange und Glowing Brown", "Das Glowing-Wachs mit orangefarbener Tönung für blondes, goldbraunes und kupferfarbenes Haar oder mit brauner Tönung für braunes und dunkles Haar. Auf hellem, blondiertem oder porösem Haar zeigt sich die Tönung stärker."),
-           ("Farbig · maximaler Halt", "Strongly Blue und Strongly Red", "Das Strongly-Wachs in Blau oder Rot, auf feuchtem oder trockenem Haar, für alle, die ein farbiges Wachs wählen. Beide lassen sich mit Shampoo auswaschen."),
+           ("Farbig · maximaler Halt", "Strongly Blue und Strongly Red", "Das Strongly-Wachs in Blau oder Rot, auf feuchtem oder trockenem Haar. Das blaue Pigment von Strongly Blue schwächt Gelbstiche auf grauem, weissem und blondem Haar optisch ab. Beide lassen sich mit Shampoo auswaschen."),
            ("Fixieren und auswaschen", "Power Spray und Shampoo Ghiaccio", "Um das Styling zusätzlich zu fixieren, Xflex Power Spray, das extra starke, matte Haarspray der Linie. Zum Auswaschen der Stylingprodukte Xflex Shampoo Ghiaccio, das Menthol-Shampoo zu 1000 ml.")],
     band_alt="Ein lächelnder Mann hält eine Dose Xflex Glowing Hair Wax",
     h3="Sieben Wachse, je 100 ml",
@@ -180,7 +182,7 @@ T["de"] = dict(
            dict(title="Xflex Glowing Brown", sub="Mittlerer Halt, glänzend, braune Tönung.", alt="Xflex Glowing Brown 100 ml",
                 li=["Für braunes und dunkles Haar, natürlich oder gefärbt.", "Auf hellem, blondiertem oder porösem Haar zeigt sich die Tönung stärker."], link="Glowing Brown ansehen"),
            dict(title="Xflex Strongly Blue", sub="Maximaler Halt, glänzend, blau.", alt="Xflex Strongly Blue 100 ml",
-                li=["Die blaue Version des Strongly-Wachses, mit Panthenol.", "Feuchtes oder trockenes Haar; mit Shampoo auswaschbar."], link="Strongly Blue ansehen"),
+                li=["Blaues Pigment, das Gelbstiche auf grauem und blondem Haar optisch abschwächt.", "Mit Panthenol; feuchtes oder trockenes Haar, mit Shampoo auswaschbar."], link="Strongly Blue ansehen"),
            dict(title="Xflex Strongly Red", sub="Maximaler Halt, glänzend, rot.", alt="Xflex Strongly Red 100 ml",
                 li=["Die rote Version des Strongly-Wachses, mit Weinblattextrakt.", "Feuchtes oder trockenes Haar; die rote Farbe lässt sich mit Shampoo auswaschen."], link="Strongly Red ansehen")],
     h4="Xflex Wax: das Wichtigste",
@@ -193,7 +195,7 @@ T["de"] = dict(
          ("Wie werden die Wachse entfernt?", "Mit Shampoo; Xflex Shampoo Ghiaccio, das Menthol-Shampoo zu 1000 ml derselben Linie, ist das Shampoo, das man zum Auswaschen von Stylingprodukten empfiehlt.")],
     final=dict(h="Der richtige Halt für jeden Schnitt",
                p="Fragen Sie clichAIr über das AIr-Badge auf jeder Seite oder auf WhatsApp. Privatkunden bestellen ohne Registrierung; Barbiere und Salons aktivieren ihr PRO-Konto kostenlos, online geprüft.",
-               links='Entdecken Sie die ganze Linie <a href="{xflex}">Xflex</a> und die Marke <a href="{edel}">Edelstein</a> oder lesen Sie die <a href="{ship}">Versandbedingungen</a>.',
+               links='Entdecken Sie das Sortiment <a href="{gel}">Xflex Gel</a>, die ganze Linie <a href="{xflex}">Xflex</a> und die Marke <a href="{edel}">Edelstein</a> oder lesen Sie die <a href="{ship}">Versandbedingungen</a>.',
                pro="PRO-Konto"),
 )
 T["fr"] = dict(
@@ -206,7 +208,7 @@ T["fr"] = dict(
     nav=["Sur cette page", "La gamme", "Bien choisir", "Les produits", "Questions"],
     h1="Trois familles de cires, une pour chaque style",
     intro=['Xflex Wax est la gamme de cires capillaires de la ligne <a href="{xflex}">Xflex</a> d\'<a href="{edel}">Edelstein</a>' + NB + ': sept cires de 100 ml en trois familles. Glowing donne une tenue moyenne et souple avec un fini brillant, Strongly une tenue maximale avec un fini brillant, et Spider est la cire fibreuse, à tenue extra forte et au fini semi-brillant.',
-           "Glowing et Strongly existent aussi en version teintée" + NB + ": Glowing Orange pour les cheveux blonds, châtain doré et cuivrés, Glowing Brown pour les cheveux bruns et foncés, Strongly Blue et Strongly Red pour qui choisit une cire colorée. Les sept s'utilisent au barbershop, au salon et à la maison, et partent au shampoing."],
+           "Glowing et Strongly existent aussi en version teintée" + NB + ": Glowing Orange pour les cheveux blonds, châtain doré et cuivrés, Glowing Brown pour les cheveux bruns et foncés, Strongly Blue, dont le pigment bleu atténue visuellement les reflets jaunes sur cheveux gris, blancs et blonds, et Strongly Red, la version rouge. Les sept s'utilisent au barbershop, au salon et à la maison, et partent au shampoing."],
     shop="Acheter Xflex Wax",
     h2="Choisir selon la tenue, le fini et la couleur",
     lead2="Tenue, fini et utilisation selon chaque fiche produit.",
@@ -215,7 +217,7 @@ T["fr"] = dict(
            ("Tenue maximale · brillant", "Strongly Hair Wax", "Pour les coiffures structurées et définies et les cheveux rebelles, sur cheveux secs ou légèrement humides. Insister sur les pointes et les mèches les plus rebelles, en ajoutant le produit peu à peu."),
            ("Extra forte · semi-brillant", "Spider Hair Wax", "La cire fibreuse pour les coiffures en pointes, décoiffées et texturées" + NB + ": sur cheveux complètement secs, l'étirer entre les paumes pour ouvrir les fibres, puis travailler des racines aux pointes."),
            ("Teintée · tenue moyenne", "Glowing Orange et Glowing Brown", "La cire Glowing avec une teinte orange pour les cheveux blonds, châtain doré et cuivrés, ou une teinte brune pour les cheveux bruns et foncés. Sur cheveux clairs, décolorés ou poreux, la teinte se voit davantage."),
-           ("Colorée · tenue maximale", "Strongly Blue et Strongly Red", "La cire Strongly en version bleue ou rouge, sur cheveux humides ou secs, pour qui choisit une cire colorée. Les deux partent au shampoing."),
+           ("Colorée · tenue maximale", "Strongly Blue et Strongly Red", "La cire Strongly en version bleue ou rouge, sur cheveux humides ou secs. Le pigment bleu de Strongly Blue atténue visuellement les reflets jaunes sur cheveux gris, blancs et blonds. Les deux partent au shampoing."),
            ("Fixer et éliminer", "Power Spray et Shampoo Ghiaccio", "Pour fixer davantage la coiffure, Xflex Power Spray, la laque mate extra forte de la ligne. Pour éliminer les produits coiffants, Xflex Shampoo Ghiaccio, le shampoing au menthol de 1000 ml.")],
     band_alt="Un homme souriant tient un pot de Xflex Glowing Hair Wax",
     h3="Sept cires, toutes en 100 ml",
@@ -232,7 +234,7 @@ T["fr"] = dict(
            dict(title="Xflex Glowing Brown", sub="Tenue moyenne, fini brillant, teinte brune.", alt="Xflex Glowing Brown 100 ml",
                 li=["Pour cheveux bruns et foncés, naturels ou colorés.", "Sur cheveux clairs, décolorés ou poreux, la teinte se voit davantage."], link="Voir Glowing Brown"),
            dict(title="Xflex Strongly Blue", sub="Tenue maximale, fini brillant, bleue.", alt="Xflex Strongly Blue 100 ml",
-                li=["La version bleue de la cire Strongly, au panthénol.", "Cheveux humides ou secs" + NB + "; part au shampoing."], link="Voir Strongly Blue"),
+                li=["Pigment bleu qui atténue visuellement les reflets jaunes sur cheveux gris et blonds.", "Au panthénol" + NB + "; cheveux humides ou secs, part au shampoing."], link="Voir Strongly Blue"),
            dict(title="Xflex Strongly Red", sub="Tenue maximale, fini brillant, rouge.", alt="Xflex Strongly Red 100 ml",
                 li=["La version rouge de la cire Strongly, à l'extrait de feuille de vigne.", "Cheveux humides ou secs" + NB + "; la couleur rouge part au shampoing."], link="Voir Strongly Red")],
     h4="Xflex Wax" + NB + ": l'essentiel",
@@ -245,6 +247,6 @@ T["fr"] = dict(
          ("Comment éliminer les cires" + NB + "?", "Au shampoing" + NB + "; Xflex Shampoo Ghiaccio, le shampoing au menthol de 1000 ml de la même ligne, est celui à conseiller pour éliminer les produits coiffants.")],
     final=dict(h="La bonne tenue pour chaque coupe",
                p="Demandez à clichAIr depuis le badge AIr sur chaque page, ou sur WhatsApp. Les particuliers commandent sans s'inscrire" + NB + "; barbiers et salons activent gratuitement leur compte PRO, vérifié en ligne.",
-               links='Découvrez toute la ligne <a href="{xflex}">Xflex</a> et la marque <a href="{edel}">Edelstein</a>, ou lisez les <a href="{ship}">conditions d\'expédition</a>.',
+               links='Découvrez la gamme <a href="{gel}">Xflex Gel</a>, toute la ligne <a href="{xflex}">Xflex</a> et la marque <a href="{edel}">Edelstein</a>, ou lisez les <a href="{ship}">conditions d\'expédition</a>.',
                pro="Compte PRO"),
 )
