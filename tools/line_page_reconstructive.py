@@ -7,9 +7,10 @@
 # Regola del 10.12.2026: nessun "(PRO)" / "riservato ai PRO" sulle pagine gamma.
 # Hero: keratin_structure-reconstructive-01 (modella a sinistra, scatola del Treatment a destra): testo a destra (default).
 # Titolo lungo ("RECONSTRUCTIVE", 14 lettere): font ridotto e nowrap in EXTRA_CSS; su telefono 1.95rem (a 2.2rem toccava il bordo).
+# 11.12.2026: aggiunto nel blocco finale il link alla pagina Regeneration Therapy (rimando reciproco).
 NB = " "
 NAME = "Edelstein Reconstructive"
-VERSION_DATE = "2026-12-10"
+VERSION_DATE = "2026-12-11"
 TEMPLATE = "gamma"
 DATAFILE = "line_page_reconstructive.py"
 PREFIX = "rec"
@@ -18,6 +19,7 @@ HANDLE = "edelstein-reconstructive"
 LINKS = {
     "edel": "/pages/edelstein-hair-cosmetics-factory",
     "liss": "/pages/liss-komplex",
+    "rgt": "/pages/edelstein-regeneration-therapy",
     "ship": "/policies/shipping-policy",
 }
 EXTRA_CSS = ("@media (min-width:1001px){.cca.cca-P .cca-pillars{grid-template-columns:repeat(2,minmax(0,1fr))!important}}"
@@ -89,7 +91,7 @@ T["en"] = dict(
          ("Reconstructive or Regeneration Therapy?", "Reconstructive suits fragile, chemically treated hair. Regeneration Therapy, the other Edelstein care line with keratin and hyaluronic acid, adds aloe and suits dry or stressed hair.")],
     final=dict(h="Fragile hair, cared for in the salon and at home",
                p="Ask clichAIr from the AIr badge on every page, or on WhatsApp. Private clients order without registering; professionals activate their PRO account for free, verified online.",
-               links='Discover the full <a href="{edel}">Edelstein</a> range, see <a href="{liss}">Liss Komplex</a> for frizzy hair, or read the <a href="{ship}">shipping conditions</a>.',
+               links='Discover the full <a href="{edel}">Edelstein</a> range, see <a href="{rgt}">Regeneration Therapy</a> for dry, stressed hair and <a href="{liss}">Liss Komplex</a> for frizzy hair, or read the <a href="{ship}">shipping conditions</a>.',
                pro="PRO account"),
 )
 T["it"] = dict(
@@ -141,7 +143,7 @@ T["it"] = dict(
          ("Reconstructive o Regeneration Therapy?", "Reconstructive è adatta ai capelli fragili e trattati chimicamente. Regeneration Therapy, l'altra linea di cura Edelstein con cheratina e acido ialuronico, aggiunge l'aloe ed è adatta ai capelli secchi o stressati.")],
     final=dict(h="Capelli fragili, curati in salone e a casa",
                p="Chiedi a clichAIr dal badge AIr su ogni pagina, o su WhatsApp. I privati ordinano senza registrarsi; i professionisti attivano gratis l'account PRO, verificato online.",
-               links='Scopri tutta la gamma <a href="{edel}">Edelstein</a>, guarda <a href="{liss}">Liss Komplex</a> per i capelli crespi oppure leggi le <a href="{ship}">condizioni di spedizione</a>.',
+               links='Scopri tutta la gamma <a href="{edel}">Edelstein</a>, guarda <a href="{rgt}">Regeneration Therapy</a> per i capelli secchi e stressati e <a href="{liss}">Liss Komplex</a> per i capelli crespi oppure leggi le <a href="{ship}">condizioni di spedizione</a>.',
                pro="Account PRO"),
 )
 T["de"] = dict(
@@ -193,7 +195,7 @@ T["de"] = dict(
          ("Reconstructive oder Regeneration Therapy?", "Reconstructive passt zu brüchigem, chemisch behandeltem Haar. Regeneration Therapy, die zweite Pflegelinie von Edelstein mit Keratin und Hyaluronsäure, enthält zusätzlich Aloe und passt zu trockenem oder strapaziertem Haar.")],
     final=dict(h="Brüchiges Haar, gepflegt im Salon und zu Hause",
                p="Fragen Sie clichAIr über das AIr-Badge auf jeder Seite oder auf WhatsApp. Privatkunden bestellen ohne Registrierung; Profis aktivieren ihr PRO-Konto kostenlos, online geprüft.",
-               links='Entdecken Sie das ganze Sortiment von <a href="{edel}">Edelstein</a>, sehen Sie sich <a href="{liss}">Liss Komplex</a> für krauses Haar an oder lesen Sie die <a href="{ship}">Versandbedingungen</a>.',
+               links='Entdecken Sie das ganze Sortiment von <a href="{edel}">Edelstein</a>, sehen Sie sich <a href="{rgt}">Regeneration Therapy</a> für trockenes, strapaziertes Haar und <a href="{liss}">Liss Komplex</a> für krauses Haar an oder lesen Sie die <a href="{ship}">Versandbedingungen</a>.',
                pro="PRO-Konto"),
 )
 T["fr"] = dict(
@@ -245,6 +247,6 @@ T["fr"] = dict(
          ("Reconstructive ou Regeneration Therapy" + NB + "?", "Reconstructive convient aux cheveux fragiles et traités chimiquement. Regeneration Therapy, l'autre ligne de soin Edelstein à la kératine et à l'acide hyaluronique, ajoute l'aloe et convient aux cheveux secs ou stressés.")],
     final=dict(h="Des cheveux fragiles, soignés au salon et à la maison",
                p="Demandez à clichAIr depuis le badge AIr sur chaque page, ou sur WhatsApp. Les particuliers commandent sans s'inscrire" + NB + "; les professionnels activent gratuitement leur compte PRO, vérifié en ligne.",
-               links='Découvrez toute la gamme <a href="{edel}">Edelstein</a>, voyez <a href="{liss}">Liss Komplex</a> pour les cheveux frisottés ou lisez les <a href="{ship}">conditions d\'expédition</a>.',
+               links='Découvrez toute la gamme <a href="{edel}">Edelstein</a>, voyez <a href="{rgt}">Regeneration Therapy</a> pour les cheveux secs et stressés et <a href="{liss}">Liss Komplex</a> pour les cheveux frisottés, ou lisez les <a href="{ship}">conditions d\'expédition</a>.',
                pro="Compte PRO"),
 )
