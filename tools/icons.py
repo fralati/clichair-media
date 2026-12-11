@@ -392,4 +392,47 @@ def fiala(p):  # trattamento in fiala e lucentezza (08.12.2026)
     _luccichio(p, 1400, 640, 26)
 
 
-ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio, crespo, piastra, fiala]}
+def _vial(p, cx, cy, deg, h=230, wd=78):
+    # fiala generica inclinata (senza etichetta), collo verso il basso a destra o sinistra
+    a = math.radians(deg)
+    ux, uy = math.sin(a), -math.cos(a)   # asse della fiala (verso il fondo)
+    vx, vy = math.cos(a), math.sin(a)    # larghezza
+    def pt(s, t):
+        return (cx + ux * s + vx * t, cy + uy * s + vy * t)
+    body = [pt(0, -wd / 2), pt(h, -wd / 2), pt(h + 14, -wd / 2 + 14), pt(h + 14, wd / 2 - 14), pt(h, wd / 2), pt(0, wd / 2)]
+    p.poly(body, fill=WHITE, outline=p.a, w=8)
+    # collo e tappo
+    neck = [pt(0, -wd / 4), pt(-36, -wd / 5), pt(-36, wd / 5), pt(0, wd / 4)]
+    p.poly(neck, fill=WHITE, outline=p.a, w=7)
+    # liquido verso il collo (la fiala versa)
+    liq = [pt(6, -wd / 2 + 7), pt(h * 0.42, -wd / 2 + 7), pt(h * 0.42, wd / 2 - 7), pt(6, wd / 2 - 7)]
+    p.poly(liq, fill=p.t)
+
+
+def mousse(p):  # trattamento bifase miscelato in mousse (11.12.2026)
+    # servizio di cura in salone: due fiale generiche che versano in una ciotola con mousse
+    cx, cy, rx, ry = 1180, 640, 230, 160
+    body = [(cx + rx * math.cos(math.radians(a)), cy + ry * math.sin(math.radians(a))) for a in range(0, 181, 4)]
+    p.poly(body, fill=WHITE, outline=p.a, w=8)
+    # mousse a nuvola sopra il bordo
+    bumps = [(cx - 160, cy - 40, 62), (cx - 80, cy - 90, 78), (cx + 20, cy - 110, 86), (cx + 115, cy - 80, 74), (cx + 180, cy - 34, 52)]
+    for x, y, r in bumps:
+        p.C(x, y, r, fill=WHITE, outline=p.a, w=8)
+    for x, y, r in bumps:
+        p.C(x, y, r - 8, fill=WHITE)
+    p.R([cx - rx, cy - 30, cx + rx, cy + 30], rad=30, fill=p.t, outline=p.a, w=8)
+    # piccole bolle nella mousse
+    for x, y, r in [(cx - 70, cy - 110, 10), (cx + 30, cy - 140, 13), (cx + 110, cy - 95, 9), (cx - 140, cy - 60, 8), (cx + 60, cy - 70, 7)]:
+        p.C(x, y, r, outline=p.a, w=4)
+    # base
+    p.R([cx - 80, cy + ry - 6, cx + 80, cy + ry + 22], rad=10, fill=p.a)
+    # due fiale inclinate che versano
+    _vial(p, 1070, 300, -40)
+    _vial(p, 1290, 300, 40)
+    # gocce che cadono nella ciotola
+    for x, y in [(1110, 385), (1250, 385)]:
+        p.poly([(x, y - 26), (x - 16, y), (x + 16, y)], fill=p.a)
+        p.C(x, y + 6, 17, fill=p.a)
+
+
+ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio, crespo, piastra, fiala, mousse]}
