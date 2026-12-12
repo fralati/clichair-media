@@ -22,7 +22,7 @@ LINKS = {
     "chart": "/products/gems-chart-20",
     "clear": "/products/gems-clears",
     "stab": "/products/stabilizer",
-    "ngy": "/collections/no-glow-yellow",
+    "ngy": "/pages/code-zero-no-glow-yellow",
     "ship": "/policies/shipping-policy",
 }
 GUIDE = {"en": "/blogs/news/gems-shades-formulas-guide", "it": "/it/blogs/news/gems-guida-nuance-formule",
