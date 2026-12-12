@@ -36,8 +36,8 @@ CARDS = [
     {"href": "/collections/inej-smooth", "url": CDN + "600x600_kit_inej_smooth_01-2.jpg?v=1710544504&width=480", "cover": True},
     {"href": "/collections/inej-loss-control", "url": CDN + "600x600_kit_inej_loss-control_01-2-2.jpg?v=1710544557&width=480", "cover": True},
     {"href": "/collections/inej-dandruff", "url": CDN + "600x600_kit_inej_dandruff_01-2.jpg?v=1710542913&width=480", "cover": True},
-    {"href": "/products/inej-remedy-shampoo", "url": CDN + "600x600_cz_inej_oily_01-2_902cae89-29b9-441a-8acb-01983a5685dd.png?v=1710543298&width=480"},
-    {"href": "/products/inej-detox", "url": CDN + "600x600_cz_inej_detox_scrub_01-2-2_ffda0a0c-a6e9-4e24-ab9f-721e16b40065.png?v=1710543582&width=480"},
+    {"href": "/products/inej-remedy-shampoo", "url": CDN + "600x600_cz_inej_oily_01-2_902cae89-29b9-441a-8acb-01983a5685dd.png?v=1710543298&width=480", "cover": True},
+    {"href": "/products/inej-detox", "url": CDN + "600x600_cz_inej_detox_scrub_01-2-2_ffda0a0c-a6e9-4e24-ab9f-721e16b40065.png?v=1710543582&width=480", "cover": True},
 ]
 
 T = {}
