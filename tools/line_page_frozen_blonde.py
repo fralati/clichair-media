@@ -8,7 +8,7 @@
 # Colorante viola Acid Violet 43 in shampoo, Liquid Pigment e Diamonds; il Deep Conditioner NON contiene colorante: non dire che tonalizza.
 # Claim: "aiuta a neutralizzare i toni gialli visibili", effetto che si attenua nei lavaggi (come da schede). Prova su ciocca nascosta
 # su capelli molto chiari, porosi o bianchi (niente test 48 ore). Shampoo: "senza SLES/SLS" (base sulfosuccinato, isetionato, sarcosinato).
-# Confronto con No Glow Yellow dalla scheda Shampoo 1000 (due pigmenti viola, pH 5.5, maschera pH 4.0): pagina No Glow Yellow ancora da fare.
+# Confronto con No Glow Yellow dalla scheda Shampoo 1000 (due pigmenti viola, pH 5.5, maschera pH 4.0): pagina No Glow Yellow online dal 12.12.2026 (link ngy nelle righe finali).
 # Hero: banner con la modella a sinistra e lo spazio libero a destra: testo a destra (schema comune). Fascia: nika-frozen_blonde-diamond-01 (modella con Diamonds Blonde; frozen_blonde-002 sono onde dorate, scartate).
 NB = " "
 NAME = "NIKA Frozen Blonde"
