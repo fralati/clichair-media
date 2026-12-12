@@ -142,7 +142,7 @@ def check(lang, html_s, meta):
         errs.append("eszett")
     if lang == "fr":
         for m in re.finditer(r".{10}[^ ][:;?!](\s|<|$)", txt):
-            if "http" not in m.group(0):
+            if "http" not in m.group(0) and "&amp;" not in m.group(0):  # "&amp;" (es. Blonde & Silver) non e' punteggiatura
                 errs.append("FR spazio: " + m.group(0))
         for k, v in meta.items():
             if re.search(r" [:;?!]", v):

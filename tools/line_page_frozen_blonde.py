@@ -22,6 +22,7 @@ LINKS = {
     "nika": "/pages/nika-hair-beauty-excellence",
     "fs": "/pages/nika-fairy-silk",
     "max": "/products/nika-maximum",
+    "ngy": "/pages/code-zero-no-glow-yellow",
     "ship": "/policies/shipping-policy",
 }
 EXTRA_CSS = ("@media (min-width:1001px){.cca.cca-P .cca-pillars{grid-template-columns:repeat(3,minmax(0,1fr))!important}}"
@@ -86,7 +87,7 @@ T["en"] = dict(
          ("Frozen Blonde or No Glow Yellow?", "Both are toning lines for light hair. No Glow Yellow, by Code Zero, has a shampoo with two violet pigments at pH 5.5 and a pH 4.0 mask for a two-step routine; Frozen Blonde adds a concentrated pigment for the salon and a leave-in.")],
     final=dict(h="Cool blonde, in the salon and at home",
                p="Ask clichAIr from the AIr badge on every page, or on WhatsApp. Private clients order without registering; professionals activate their PRO account for free, verified online.",
-               links='Discover the <a href="{nika}">NIKA</a> brand, the <a href="{fs}">Fairy Silk</a> line with Maximum smoothing, or read the <a href="{ship}">shipping conditions</a>.',
+               links='Discover the <a href="{nika}">NIKA</a> brand, the <a href="{fs}">Fairy Silk</a> line with Maximum smoothing, the Code Zero <a href="{ngy}">No Glow Yellow</a> anti-yellow line, or read the <a href="{ship}">shipping conditions</a>.',
                pro="PRO account"),
 )
 T["it"] = dict(
@@ -136,7 +137,7 @@ T["it"] = dict(
          ("Frozen Blonde o No Glow Yellow?", "Sono entrambe linee tonalizzanti per capelli chiari. No Glow Yellow, di Code Zero, ha uno shampoo con due pigmenti viola a pH 5.5 e una maschera a pH 4.0 per una routine in due passaggi; Frozen Blonde aggiunge un pigmento concentrato per il salone e un leave-in.")],
     final=dict(h="Biondo freddo, in salone e a casa",
                p="Chiedi a clichAIr dal badge AIr su ogni pagina, o su WhatsApp. I privati ordinano senza registrarsi; i professionisti attivano gratis l'account PRO, verificato online.",
-               links='Scopri il marchio <a href="{nika}">NIKA</a>, la linea <a href="{fs}">Fairy Silk</a> con la lisciatura Maximum oppure leggi le <a href="{ship}">condizioni di spedizione</a>.',
+               links='Scopri il marchio <a href="{nika}">NIKA</a>, la linea <a href="{fs}">Fairy Silk</a> con la lisciatura Maximum, la linea anti-giallo Code Zero <a href="{ngy}">No Glow Yellow</a> oppure leggi le <a href="{ship}">condizioni di spedizione</a>.',
                pro="Account PRO"),
 )
 T["de"] = dict(
@@ -186,7 +187,7 @@ T["de"] = dict(
          ("Frozen Blonde oder No Glow Yellow?", "Beides sind tönende Linien für helles Haar. No Glow Yellow von Code Zero hat ein Shampoo mit zwei violetten Pigmenten bei pH 5.5 und eine Maske mit pH 4.0 für eine Routine in zwei Schritten; Frozen Blonde ergänzt ein konzentriertes Pigment für den Salon und ein Leave-in.")],
     final=dict(h="Kühles Blond, im Salon und zu Hause",
                p="Fragen Sie clichAIr über das AIr-Badge auf jeder Seite oder auf WhatsApp. Privatkunden bestellen ohne Registrierung; Profis aktivieren ihr PRO-Konto kostenlos, online geprüft.",
-               links='Entdecken Sie die Marke <a href="{nika}">NIKA</a>, die Linie <a href="{fs}">Fairy Silk</a> mit der Glättung Maximum oder lesen Sie die <a href="{ship}">Versandbedingungen</a>.',
+               links='Entdecken Sie die Marke <a href="{nika}">NIKA</a>, die Linie <a href="{fs}">Fairy Silk</a> mit der Glättung Maximum, die Anti-Gelbstich-Linie <a href="{ngy}">No Glow Yellow</a> von Code Zero oder lesen Sie die <a href="{ship}">Versandbedingungen</a>.',
                pro="PRO-Konto"),
 )
 T["fr"] = dict(
@@ -236,6 +237,6 @@ T["fr"] = dict(
          ("Frozen Blonde ou No Glow Yellow" + NB + "?", "Ce sont deux lignes déjaunissantes pour cheveux clairs. No Glow Yellow, de Code Zero, propose un shampoing à deux pigments violets à pH 5.5 et un masque à pH 4.0 pour une routine en deux étapes" + NB + "; Frozen Blonde ajoute un pigment concentré pour le salon et un sans-rinçage.")],
     final=dict(h="Un blond froid, au salon et à la maison",
                p="Demandez à clichAIr depuis le badge AIr sur chaque page, ou sur WhatsApp. Les particuliers commandent sans inscription" + NB + "; les professionnels activent gratuitement leur compte PRO, vérifié en ligne.",
-               links='Découvrez la marque <a href="{nika}">NIKA</a>, la ligne <a href="{fs}">Fairy Silk</a> avec le lissage Maximum, ou lisez les <a href="{ship}">conditions de livraison</a>.',
+               links='Découvrez la marque <a href="{nika}">NIKA</a>, la ligne <a href="{fs}">Fairy Silk</a> avec le lissage Maximum, la ligne anti-jaunissement Code Zero <a href="{ngy}">No Glow Yellow</a>, ou lisez les <a href="{ship}">conditions de livraison</a>.',
                pro="Compte PRO"),
 )
