@@ -435,4 +435,40 @@ def mousse(p):  # trattamento bifase miscelato in mousse (11.12.2026)
         p.C(x, y + 6, 17, fill=p.a)
 
 
-ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio, crespo, piastra, fiala, mousse]}
+def casco(p):  # casco da motorino con visiera curva, busta e fiocchi di neve: cute sotto il casco d'inverno (15.12.2026)
+    cx, cy, rx, ry = 1150, 470, 225, 225
+    el = lambda a, k=1.0: (cx + rx * k * math.cos(math.radians(a)), cy + ry * k * math.sin(math.radians(a)))
+    # calotta di profilo (guarda a destra): nuca arrotondata, apertura del viso a destra
+    shell = [el(a) for a in range(128, 349, 3)]
+    face = [(1262, 432), (1236, 462), (1228, 520), (1238, 590), (1250, 640)]
+    outline = shell + face + [(1010, 640)]
+    p.poly(outline, fill=WHITE)
+    # visiera: mezzaluna trasparente davanti all'apertura, incernierata sulla tempia
+    visor = [el(a, 1.03) for a in range(-24, 34, 3)]
+    inner = [(1330, 606), (1262, 590), (1240, 520), (1246, 465), (1268, 400)]
+    p.poly(visor + inner, fill=p.t, outline=p.a, w=7)
+    p.L([(1322, 470), (1330, 530)], w=5, c=WHITE)
+    p.L(shell[:-4], w=8)
+    p.L([shell[-5], (1262, 400)], w=8)
+    p.L([(1262, 400), (1234, 462), (1226, 520), (1236, 590), (1248, 640)], w=8)
+    # cerniera
+    p.C(1236, 420, 22, fill=p.a)
+    # fascia decorativa che segue la calotta
+    for k in (0.74, 0.62):
+        p.L([el(a, k) for a in range(172, 300, 3)], w=5)
+    # bordo inferiore imbottito
+    p.R([996, 624, 1262, 668], rad=22, fill=p.a)
+    # cinturino
+    p.L([(1150, 664), (1178, 726), (1226, 664)], w=7)
+    p.R([1160, 716, 1196, 744], rad=8, fill=p.a)
+    # busta
+    p.R([1300, 660, 1450, 764], rad=12, fill=WHITE, outline=p.a, w=7)
+    p.L([(1306, 670), (1375, 722), (1444, 670)], w=6)
+    # fiocchi di neve
+    for (fx, fy, r) in [(1410, 270, 34), (925, 270, 28), (945, 730, 30)]:
+        for k in range(3):
+            t = math.radians(k * 60)
+            p.L([(fx - r * math.cos(t), fy - r * math.sin(t)), (fx + r * math.cos(t), fy + r * math.sin(t))], w=5)
+
+
+ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio, crespo, piastra, fiala, mousse, casco]}
