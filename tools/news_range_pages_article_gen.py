@@ -166,7 +166,7 @@ T["de"] = dict(
            ("Fragen:", "kurze Antworten auf das, was Salons und Kundinnen am häufigsten fragen.")],
     h4="Wie gelange ich zur Seite einer Linie?",
     steps=["Öffnen Sie im Hauptmenü <strong>MARKEN</strong>.",
-           "Wählen Sie neben der Marke eine Linie: Ihre Kollektion öffnet sich.",
+           "Wählen Sie neben der Marke eine Linie: Die Kollektion der Linie öffnet sich.",
            "Wählen Sie unter der Einleitung <strong>Die Linie entdecken</strong>.",
            "Lesen Sie auf der Seite der Linie, für wen sie ist und wie sie angewendet wird, und öffnen Sie dann die Produkte."],
     p4="Sie können auch von der Seite einer Marke starten, wie in {br} erklärt.",
