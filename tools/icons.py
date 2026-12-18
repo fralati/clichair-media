@@ -471,4 +471,47 @@ def casco(p):  # casco da motorino con visiera curva, busta e fiocchi di neve: c
             p.L([(fx - r * math.cos(t), fy - r * math.sin(t)), (fx + r * math.cos(t), fy + r * math.sin(t))], w=5)
 
 
-ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio, crespo, piastra, fiala, mousse, casco]}
+def chignon(p):  # chignon per le feste: chignon con ciocche avvolte, due forcine, fuoco d'artificio (18.12.2026)
+    cx, cy, r = 1150, 520, 175
+    # base: capelli raccolti verso lo chignon (semiellisse morbida con ciocche convergenti)
+    bx, by, brx, bry = cx, cy + 250, 290, 190
+    base = [(bx + brx * math.cos(math.radians(a)), by + bry * math.sin(math.radians(a))) for a in range(180, 361, 3)]
+    p.poly(base, fill=WHITE, outline=p.a, w=8)
+    p.L([(bx - brx, by), (bx + brx, by)], w=8)
+    for k in (-215, -130, -45, 45, 130, 215):
+        p.L([(bx + k, by - 8), (cx + k * 0.35, cy + 60)], w=5)
+    # chignon
+    p.C(cx, cy, r, fill=WHITE, outline=p.a, w=8)
+    # ciocche avvolte: spirale
+    pts = []
+    for i in range(0, 760, 4):
+        t = math.radians(i)
+        rr = 18 + i * 0.19
+        pts.append((cx + rr * math.cos(t), cy + rr * math.sin(t) * 0.92))
+    p.L(pts, w=6)
+    # fascia di luce
+    p.A([cx - 140, cy - 140, cx + 140, cy + 140], 200, 250, w=10, c=p.t)
+    # due forcine: estremita' chiusa fuori, gambe (una dritta, una ondulata) dentro lo chignon
+    for (xe, ye, ang) in [(1395, 300, 145), (1440, 430, 170)]:
+        a = math.radians(ang)
+        ux, uy = math.cos(a), math.sin(a)
+        vx, vy = -uy, ux
+        n = 200
+        L1 = [(xe + ux * s_, ye + uy * s_) for s_ in range(0, n + 1, 5)]
+        L2 = [(xe + ux * s_ + vx * (20 + (5 * math.sin(s_ / 9) if s_ > 30 else 0)), ye + uy * s_ + vy * (20 + (5 * math.sin(s_ / 9) if s_ > 30 else 0))) for s_ in range(0, n + 1, 5)]
+        p.L(L1, w=7)
+        p.L(L2, w=7)
+        mx, my = xe + vx * 10, ye + vy * 10
+        p.A([mx - 10, my - 10, mx + 10, my + 10], 0, 360, w=7)
+    # fuoco d'artificio in alto a sinistra
+    fx, fy = 950, 285
+    for k in range(12):
+        t = math.radians(k * 30)
+        p.L([(fx + 30 * math.cos(t), fy + 30 * math.sin(t)), (fx + 78 * math.cos(t), fy + 78 * math.sin(t))], w=6)
+    p.C(fx, fy, 10, fill=p.a)
+    _luccichio(p, 1440, 600, 30)
+    _luccichio(p, 1300, 250, 20)
+    _luccichio(p, 1060, 230, 18)
+
+
+ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio, crespo, piastra, fiala, mousse, casco, chignon]}
