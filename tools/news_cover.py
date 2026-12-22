@@ -2,7 +2,7 @@
 # Uso:
 #   python3 tools/news_cover.py --theme platform --icon chat_cart --out news/AAMMGGhhmm_clichair-news-<slug>.webp
 # Temi (scuro / chiaro): tools #1f1f1f/#e8e5df, platform #3b4a8a/#e5e8f4, strategy #8a6a2b/#f3ecdc,
-# product #5e3a6e/#ece4ef, community #5f6b2e/#eceedd.
+# product #5e3a6e/#ece4ef, community #5f6b2e/#eceedd, ingredients #1f6670/#dfeef0 (articoli sugli ingredienti, dal 22.12.2026).
 # Sfondo pieno nel colore chiaro, "N E W S" e logo a sinistra, icona a destra, nessun testo da tradurre.
 # 1600x1000 WebP, area sicura y 220-780. Logo da assets/logo-clichair.png (mai dal base64).
 # Icone: tools/news_icons.py (ICONS). Icona nuova: funzione draw(p) in news_icons.py, oppure --icon-file file.py con draw(p).
@@ -22,6 +22,7 @@ THEMES = {
     "strategy": ("#8a6a2b", "#f3ecdc"),
     "product": ("#5e3a6e", "#ece4ef"),
     "community": ("#5f6b2e", "#eceedd"),
+    "ingredients": ("#1f6670", "#dfeef0"),
 }
 
 
