@@ -336,4 +336,18 @@ def radici_punte(p):  # applicare dalle radici alle punte con la spazzola (08.12
     p.L([(440, 110), (480, 110)], w=8)
 
 
-STEPS = {f.__name__: f for f in [bagnare, massaggio, posa, risciacquo, asciugamano, sezioni, pettine, lunghezze, calendario, ciotola, spray, balayage, tono, abbonamento, carrello, consegna, gestione, schiuma, spazzola, piastra, fiala, radici_punte]}
+def posa_15(p):  # posa di 15 minuti: orologio con un quarto evidenziato (01.01.2027)
+    cx, cy, r = 350, 310, 170
+    p.C(cx, cy, r, fill=WHITE, outline=p.a, w=8)
+    pts = [(cx, cy)] + [(cx + r * 0.8 * math.cos(math.radians(a)), cy + r * 0.8 * math.sin(math.radians(a))) for a in range(-90, 1, 3)]
+    p.poly(pts, fill=p.t)
+    for k in range(12):
+        t = math.radians(k * 30)
+        p.L([(cx + (r - 28) * math.cos(t), cy + (r - 28) * math.sin(t)), (cx + (r - 10) * math.cos(t), cy + (r - 10) * math.sin(t))], w=6)
+    p.L([(cx, cy), (cx, cy - 120)], w=8)
+    p.L([(cx, cy), (cx + 120, cy)], w=8)
+    p.C(cx, cy, 12, fill=p.a)
+    p.R([cx - 30, cy - r - 46, cx + 30, cy - r - 14], rad=8, fill=p.a)
+
+
+STEPS = {f.__name__: f for f in [bagnare, massaggio, posa, risciacquo, asciugamano, sezioni, pettine, lunghezze, calendario, ciotola, spray, balayage, tono, abbonamento, carrello, consegna, gestione, schiuma, spazzola, piastra, fiala, radici_punte, posa_15]}

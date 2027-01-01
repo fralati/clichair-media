@@ -514,4 +514,27 @@ def chignon(p):  # chignon per le feste: chignon con ciocche avvolte, due forcin
     _luccichio(p, 1060, 230, 18)
 
 
-ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio, crespo, piastra, fiala, mousse, casco, chignon]}
+def domanda(p):  # la domanda della cliente: fumetto con punto interrogativo e risposta con ciocca e luccichio (01.01.2027)
+    # fumetto grande: la domanda
+    p.R([950, 230, 1300, 530], rad=60, fill=WHITE, outline=p.a, w=8)
+    p.poly([(1020, 522), (1020, 615), (1110, 522)], fill=WHITE)
+    p.L([(1020, 526), (1020, 615), (1110, 526)], w=8)
+    # punto interrogativo
+    p.A([1068, 282, 1182, 396], 180, 90, w=18)
+    p.L([(1125, 379), (1125, 430)], w=18)
+    p.C(1125, 474, 14, fill=p.a)
+    # fumetto piccolo: la risposta, con una ciocca lucida
+    p.R([1150, 500, 1440, 740], rad=54, fill=p.a)
+    p.poly([(1320, 730), (1390, 730), (1390, 812)], fill=p.a)
+    for off in (-34, 0, 34):
+        pts = []
+        for i in range(0, 41):
+            x = 1196 + i * 3.6
+            pts.append((x, 620 + off + 20 * math.sin(i / 40 * math.pi * 2)))
+        p.L(pts, w=7, c=WHITE)
+    for cx, cy, r in ((1388, 592, 26), (1384, 664, 15)):
+        k = r * 0.28
+        p.poly([(cx, cy - r), (cx + k, cy - k), (cx + r, cy), (cx + k, cy + k), (cx, cy + r), (cx - k, cy + k), (cx - r, cy), (cx - k, cy - k)], fill=WHITE)
+
+
+ICONS = {f.__name__: f for f in [flacone, goccia, cute, ricciolo, ciocche, forbici, tabella, sole, fiocco, rasoio, calendario, ciotola, berretto, balayage, barba, massaggio, crespo, piastra, fiala, mousse, casco, chignon, domanda]}
