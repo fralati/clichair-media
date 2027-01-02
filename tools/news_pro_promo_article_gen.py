@@ -37,7 +37,7 @@ def body(md):
             m = re.match(r"\[(Button|Pulsante): (.+?) → (\S+)\]", l)
             o.append('<p style="text-align:center;margin:28px 0"><a href="%s" style="display:inline-block;text-align:center;padding:14px 28px;border-radius:12px;font-weight:600;text-decoration:none;box-sizing:border-box;background:#1f1f1f;color:#fff;border:2px solid #1f1f1f;">%s</a></p>' % (m[3], ent(m[2]))); i += 1
         else:
-            m = re.match(r"\*\*(.+?\?)\*\* (.+)$", l)
+            m = re.match(r"\*\*(.+?[?.])\*\* (.+)$", l)
             if m and not m[2].startswith("["):
                 faq.append((m[1], re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", m[2])))
                 o.append("<h3>%s</h3><p>%s</p>" % (inline(m[1]), inline(m[2])))
